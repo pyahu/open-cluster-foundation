@@ -80,13 +80,16 @@ Do not put credentials or customer identifiers in committed examples.
 
 ### 4. Review plans
 
+Run `oci:state:plan` first. `oci:cluster:plan` needs the state bucket and
+`terraform/oci/foundation/backend.hcl`, which the
+[state bootstrap guide](../terraform/oci/bootstrap-state/README.md) creates. On a
+new installation, stop after the first command if you do not want to create
+anything yet.
+
 ```sh
 mise run oci:state:plan
 mise run oci:cluster:plan
 ```
-
-The state bucket must exist before the foundation can use its generated
-backend configuration. Follow the detailed OCI guide for that transition.
 
 ### 5. Inspect the Kubernetes base
 

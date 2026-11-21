@@ -28,7 +28,7 @@ mise tasks
 | Command | Purpose |
 | --- | --- |
 | `mise run oci:cluster:plan` | Validate and plan the OKE foundation. |
-| `mise run oci:cluster:apply -- --yes` | Apply a reviewed foundation plan. |
+| `mise run oci:cluster:apply -- --yes` | Generate and apply a new foundation plan. |
 | `mise run oci:kubeconfig` | Generate a dedicated kubeconfig from Terraform output. |
 
 ## Kubernetes base
@@ -63,4 +63,4 @@ Available environments are `starter`, `production`, `production-ha`, `production
 Verify the OCI profile, Terraform plan, kubeconfig and current Kubernetes context. `--yes` removes the prompt, not the responsibility to review.
 :::
 
-The [full CLI reference](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/cli.md) covers instance workflows and every supported option.
+The [full CLI reference](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/cli.md) covers private instance workflows and links to the migration controls.

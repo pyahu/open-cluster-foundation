@@ -115,9 +115,13 @@ or operator-managed resource has changed. A source rollback is appropriate
 only when the prior release documents compatibility with the live CRDs and
 data formats.
 
-For a compatible rollback, check out the prior immutable release, restore its
-private values, run `check` and `render`, review the reverse Helm diff, then
-apply in upgrade mode with the environment already recorded in the cluster.
+For a compatible rollback:
+
+1. Check out the prior immutable release.
+2. Restore its private values.
+3. Run `check` and `render`.
+4. Review the reverse Helm diff.
+5. Apply in upgrade mode with the environment already recorded in the cluster.
 Do not use `helm rollback` independently for a release managed by Helmfile;
 that creates drift which the next OCF apply will overwrite.
 

@@ -1,10 +1,12 @@
 # OCI foundation hardening
 
-The OCI foundation entrypoints use private control-plane access, OCI Bastion,
-OKE control-plane logging, VCN flow logging and 30-day log retention as the
-defaults for new configurations. The reusable implementation module keeps the
-older public-endpoint and logging defaults so existing callers are not changed
-merely by updating the module source.
+The [foundation configuration](../terraform/oci/foundation/) and the
+[private instance template](../templates/oci-foundation-instance/) default to private
+control-plane access, OCI Bastion, OKE control-plane logging, VCN flow logging and
+30-day log retention for new configurations. The
+[reusable module](../terraform/modules/oci-oke-foundation/) keeps the older
+public-endpoint and logging defaults, so updating its source does not change existing
+callers.
 
 | Setting | New foundation entrypoint | Reusable module compatibility default |
 | --- | --- | --- |

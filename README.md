@@ -11,9 +11,9 @@ and operating a Kubernetes foundation. It combines Terraform, Helmfile and a
 small set of `mise` tasks so operators can review every change before applying
 it.
 
-OCI OKE is the only cloud foundation implemented today. The Kubernetes layer is
-kept separate from the cloud module so more providers can be added without
-forking the cluster services.
+Oracle Cloud Infrastructure (OCI) is the only cloud implemented today, with OKE,
+its managed Kubernetes service. The Kubernetes layer is kept separate from the
+cloud module so more providers can be added without forking the cluster services.
 
 ## What you get
 
@@ -31,7 +31,7 @@ review and adaptation.
 
 | Current support | Status |
 | --- | --- |
-| Cloud | OCI OKE implemented |
+| Cloud | OCI available (OKE) |
 | Kubernetes | Designed for 1.30 or newer, tested end to end on 1.36.1 |
 | Other clouds | Magalu Cloud and DigitalOcean planned |
 | License | MIT |

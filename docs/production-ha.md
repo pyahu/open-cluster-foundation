@@ -5,9 +5,10 @@ change `starter`, `production`, `production-data`, `default`, `all-components`
 or `ci`. Existing installations therefore keep their current topology until an
 operator explicitly changes the managed environment.
 
-The profile runs three replicas of user-facing and reconciliation services,
-uses hard anti-affinity between hosts and best-effort spread between zones and
-adds disruption budgets that preserve quorum or two serving replicas. It also
+The profile runs three replicas of user-facing and reconciliation services. No two
+of them share a host (hard anti-affinity). The scheduler tries to spread them across
+zones but does not require it. Disruption budgets keep a quorum, or two replicas
+serving traffic, during voluntary disruptions such as node drains. It also
 changes the observability data path:
 
 | Signal | Durable path | Local working storage | Default retention |
@@ -112,8 +113,10 @@ the current S3 profile consume the credential environment variables above.
 
 ## Validate and install
 
-Use an explicit context for every inspection. Confirm the environment change
-only after reviewing the Helm diff and a backup/restore exercise:
+Run these commands from the repository root, with a dedicated kubeconfig selected as in
+[Evidence before a change](lifecycle.md#evidence-before-a-change). The scripts use its current
+context; `--context` applies only to the first command. Confirm the environment change only after
+reviewing the Helm diff and rehearsing a backup and restore:
 
 ```sh
 kubectl --context <context> get nodes \

@@ -45,7 +45,7 @@ The repository pins Terraform, kubectl, Helm, Helmfile, OCI CLI and the validati
 
 ## Prepare local input
 
-Configure an OCI profile and copy the example variable files. The local copies are ignored by Git.
+Set up your OCI credentials as the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md#1-oci-credentials) shows, then copy the example variable files. Git ignores the local copies.
 
 ```sh
 cp terraform/oci/bootstrap-state/terraform.tfvars.example \
@@ -58,12 +58,14 @@ Fill them with values from your tenancy. Keep credentials, OCIDs and customer na
 
 ## Review the Terraform plans
 
+Run `oci:state:plan` first. `oci:cluster:plan` needs the state bucket and `terraform/oci/foundation/backend.hcl`, which the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md) creates. On a new installation, stop after the first command if you do not want to create anything yet.
+
 ```sh
 mise run oci:state:plan
 mise run oci:cluster:plan
 ```
 
-The state bucket must exist before the cluster plan can use its generated backend. Follow the [OCI guides](https://github.com/pyahu/open-cluster-foundation/tree/main/terraform/oci) when you are ready to apply either layer.
+Follow the [OCI guides](https://github.com/pyahu/open-cluster-foundation/tree/main/terraform/oci) when you are ready to apply either layer.
 
 ## Inspect the Kubernetes target
 

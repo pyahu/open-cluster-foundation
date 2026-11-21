@@ -18,7 +18,7 @@ Terraform owns the resources declared by the OCI foundation. A small number of s
 
 ## Cluster service ownership
 
-Helmfile selects releases by profile. The installer orders CRDs and controllers before dependent resources, limits installation concurrency and records a checkpoint after a successful apply.
+Helmfile selects releases by profile. The installer applies custom resource definitions (CRDs) and controllers before the resources that depend on them and limits installation concurrency. It writes an operation checkpoint before installing and, after a successful apply, records the installation state and removes the checkpoint.
 
 ## Application ownership
 

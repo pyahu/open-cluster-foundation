@@ -38,7 +38,7 @@ can initialize remote state.
 | Task | Purpose |
 | --- | --- |
 | `mise run oci:cluster:plan` | Validate and plan the OKE foundation |
-| `mise run oci:cluster:apply -- --yes` | Apply the reviewed foundation plan |
+| `mise run oci:cluster:apply -- --yes` | Generate and apply a new foundation plan |
 | `mise run oci:kubeconfig` | Generate kubeconfig from Terraform output |
 
 The apply task accepts `--yes` for noninteractive use. Without it, the script
