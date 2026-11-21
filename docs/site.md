@@ -16,11 +16,19 @@ settings:
 | Build command | `./scripts/cloudflare-build.sh` |
 | Deploy command | `npx wrangler deploy` |
 | Root directory | empty |
+| Build variable | `NODE_VERSION=24` |
+| API token | a build token of its own, such as `ocf build token` |
 
 The build script installs the locked Node dependencies, type checks the Astro
 source, generates `website/dist` and validates the Wrangler contract. The
 deploy command reads `[assets]` from `wrangler.toml` and uploads the generated
 directory. No runtime environment variables are required.
+
+Every push to `main` deploys the site. A build that fails stops before deploy
+and only shows up in the Worker's Deployments tab, so check it after a change
+to the site. If the log says the build token was deleted or rolled, create a
+new token in Settings, Builds, API token and retry the build. Do not share one
+token between Workers: deleting it breaks every Worker that uses it.
 
 ## Work locally
 
