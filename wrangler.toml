@@ -1,6 +1,7 @@
 name = "open-cluster-foundation"
 compatibility_date = "2026-09-13"
 send_metrics = false
+workers_dev = true
 
 [[routes]]
 pattern = "ocf.pyahu.io"
