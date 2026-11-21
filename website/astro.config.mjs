@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
-  site: "https://open-cluster-foundation.terson.workers.dev",
+  site: "https://ocf.pyahu.io",
   integrations: [
     starlight({
       title: "Pyahu OCF",

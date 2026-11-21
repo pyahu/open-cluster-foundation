@@ -2,6 +2,10 @@ name = "open-cluster-foundation"
 compatibility_date = "2026-09-13"
 send_metrics = false
 
+[[routes]]
+pattern = "ocf.pyahu.io"
+custom_domain = true
+
 [assets]
 directory = "./website/dist"
 not_found_handling = "404-page"

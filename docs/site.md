@@ -57,11 +57,12 @@ The task runs the site checks and requires a clean `main` that matches
 
 ## Public URL
 
-The current canonical origin is
-`https://open-cluster-foundation.terson.workers.dev`. Astro generates the
-sitemap with that origin. When a custom domain becomes the primary address,
-update `site` in `website/astro.config.mjs` and the canonical value in the
-landing layout in the same change.
+The canonical origin is `https://ocf.pyahu.io`, declared as the Worker's custom
+domain in `wrangler.toml`. Astro generates the sitemap with that origin. The
+`workers.dev` address keeps serving the same site, so older links still work.
+To change the address, update the route in `wrangler.toml`, `site` in
+`website/astro.config.mjs` and the canonical value in the landing layout in the
+same change.
 
 The `website/public/_headers` file applies the browser security policy to static
 responses. Review it before adding third party scripts, fonts or forms because
