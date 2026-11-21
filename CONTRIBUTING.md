@@ -68,6 +68,8 @@ Manual updates (Renovate does not cover these):
 
 ## Adding a component to the Kubernetes base
 
+Paths in these steps are relative to `kubernetes/production-base/`. Run mise commands from the repository root.
+
 1. Pin it in `versions.yaml` with a `# renovate:` annotation.
 2. Add the repository and release to `helmfile.yaml.gotmpl` behind a profile.
 3. Create `values/<component>.yaml` with production-oriented defaults:
