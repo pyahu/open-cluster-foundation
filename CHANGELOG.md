@@ -6,6 +6,11 @@ tags (`vYYYY.M.PATCH`).
 
 ## [Unreleased]
 
+### Changed
+
+- The Pyahu mark and name in the site header and footer link to pyahu.io; the
+  product's name links to this site's home.
+
 ### Added
 
 - A final remediation report with validation evidence, a read-only production

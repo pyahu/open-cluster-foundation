@@ -49,6 +49,7 @@ export default defineConfig({
         replacesTitle: false
       },
       favicon: "/assets/mark.svg",
+      components: { SiteTitle: "./src/components/SiteTitle.astro" },
       customCss: ["./src/styles/starlight.css"],
       disable404Route: true,
       lastUpdated: true,
