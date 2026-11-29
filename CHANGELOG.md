@@ -17,6 +17,9 @@ tags (`vYYYY.M.PATCH`).
 - Cloudflare Workers Static Assets configuration, a portable build entrypoint,
   browser security headers and protected development and deployment tasks.
 - A concise documentation home and CLI guide organized around operator goals.
+- Markdown copies of the site pages at `<page>.md` with `llms.txt`,
+  `llms-full.txt` and `llms-small.txt` for AI tools. `robots.txt` welcomes
+  search, AI tools and model training. `AGENTS.md` guides coding agents.
 
 ### Fixed
 
