@@ -43,6 +43,13 @@ export default defineConfig({
     starlight({
       title: "Pyahu OCF",
       description: "Tested building blocks for creating and operating Kubernetes clusters.",
+      // The site's card when a page is shared; Starlight already sets twitter:card to summary_large_image.
+      head: [
+        { tag: "meta", attrs: { property: "og:image", content: `${site}/og.png` } },
+        { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
+        { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Open Cluster Foundation: a Kubernetes foundation you can inspect first" } },
+      ],
       logo: {
         src: "./src/assets/mark.svg",
         alt: "Pyahu OCF",
