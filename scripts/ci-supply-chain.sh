@@ -4,6 +4,7 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/lib/common.sh"
+source "${SCRIPT_DIR}/lib/terraform-stacks.sh"
 
 require_command rg
 require_command trivy
@@ -112,6 +113,7 @@ scan_trivy_config() {
 
 run_trivy() {
   local target
+  local template
   local template_work_dir
   local scan_args=(
     --severity "HIGH,CRITICAL"
@@ -125,11 +127,10 @@ run_trivy() {
       --skip-files 'kubernetes/production-base/patches/*.yaml'
   done
 
-  template_work_dir="${WORK_DIR}/.local/instances/ci/terraform"
-  mkdir -p "$template_work_dir" "${WORK_DIR}/terraform/modules"
-  cp -R "${OCF_ROOT}/templates/oci-foundation-instance/." "$template_work_dir/"
-  cp -R "${OCF_ROOT}/terraform/modules/oci-oke-foundation" "${WORK_DIR}/terraform/modules/"
-  scan_trivy_config "$template_work_dir" "${scan_args[@]}"
+  while IFS= read -r template; do
+    template_work_dir="$(prepare_instance_template "$OCF_ROOT" "$template" "$WORK_DIR")"
+    scan_trivy_config "$template_work_dir" "${scan_args[@]}"
+  done < <(terraform_instance_templates "$OCF_ROOT")
 
   trivy fs \
     --scanners vuln \
