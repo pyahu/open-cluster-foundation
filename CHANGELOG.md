@@ -21,6 +21,11 @@ tags (`vYYYY.M.PATCH`).
 
 ### Added
 
+- An experimental Azure provider module, `azure-aks-foundation` 0.1.0, with a
+  virtual network, an AKS cluster on Azure CNI Overlay with Cilium, Microsoft
+  Entra ID with Azure RBAC, system and user node pools and mock contract
+  tests. It has no live evidence yet; [Azure provider](docs/azure.md) lists
+  what is missing.
 - A final remediation report with validation evidence, a read-only production
   compatibility snapshot, a task record and candid remaining limitations.
 - An Astro landing page and Starlight documentation with getting started, CLI

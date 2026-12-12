@@ -1,0 +1,14 @@
+apiVersion: open-cluster-foundation.io/v1alpha1
+kind: TerraformProviderModule
+metadata:
+  name: aks-foundation
+  version: 0.1.0
+spec:
+  provider: azure
+  terraformProvider: hashicorp/azurerm
+  status: experimental
+  contractVersion: 1.1.0
+  registry:
+    address: pyahu/aks-foundation/azurerm
+    repository: terraform-azurerm-aks-foundation
+    publication: dedicated-repository-required

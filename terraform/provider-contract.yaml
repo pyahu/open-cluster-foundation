@@ -17,6 +17,7 @@ spec:
     semantic:
       network_cidr:
         oci: vcn_cidr
+        azure: vnet_cidr
     subnetCidrs:
       requiredKeys:
         - nodes
@@ -81,6 +82,12 @@ providers:
       kubernetesVersion: "1.36.1"
       observedAt: "2026-09-13"
       mode: read-only
+  - name: azure
+    status: experimental
+    modulePath: terraform/modules/azure-aks-foundation
+    moduleVersion: 0.1.0
+    registryAddress: pyahu/aks-foundation/azurerm
+    registryRepository: terraform-azurerm-aks-foundation
   - name: magalu
     status: planned
   - name: digitalocean

@@ -18,6 +18,7 @@ The minimum is a design contract. The pinned E2E row is the version installed an
 | Provider | Status | Module version | Live Kubernetes observation | Observed | Evidence mode |
 | --- | --- | --- | --- | --- | --- |
 | `oci` | `implemented` | `0.1.0` | `1.36.1` | `2026-09-13` | `read-only` |
+| `azure` | `experimental` | `0.1.0` | `Not applicable` | `Not applicable` | `Not applicable` |
 | `magalu` | `planned` | `Not applicable` | `Not applicable` | `Not applicable` | `Not applicable` |
 | `digitalocean` | `planned` | `Not applicable` | `Not applicable` | `Not applicable` | `Not applicable` |
 
