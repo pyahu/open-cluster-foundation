@@ -8,6 +8,11 @@ tags (`vYYYY.M.PATCH`).
 
 ### Changed
 
+- Provider contract 1.1.0 adds the `experimental` support level and an
+  optional `container_registry` output field. It also writes down the common shape
+  of `subnet_ids`, `capabilities` and `kubeconfig`. CI generates a conformance
+  test from the contract for every provider module. The OCI module still
+  implements contract 1.0.0 without changes.
 - `ci:terraform` and `ci:supply-chain` discover Terraform stacks, tests and
   instance templates instead of listing the OCI paths.
 

@@ -2,7 +2,7 @@ apiVersion: open-cluster-foundation.io/v1alpha1
 kind: TerraformProviderContract
 metadata:
   name: managed-kubernetes-foundation
-  version: 1.0.0
+  version: 1.1.0
 spec:
   inputs:
     required:
@@ -17,6 +17,10 @@ spec:
     semantic:
       network_cidr:
         oci: vcn_cidr
+    subnetCidrs:
+      requiredKeys:
+        - nodes
+      providerExtensionsAllowed: true
   nodePool:
     required:
       - size
@@ -32,6 +36,39 @@ spec:
     - node_pools
     - capabilities
     - kubeconfig
+  optionalOutputFields:
+    - container_registry
+  outputShape:
+    subnetIds:
+      requiredKeys:
+        - nodes
+      providerExtensionsAllowed: true
+    capabilities:
+      requiredKeys:
+        - bastion
+        - cluster_autoscaler
+        - control_plane_logging
+        - network_flow_logging
+      providerExtensionsAllowed: true
+    kubeconfig:
+      requiredKeys:
+        - cluster_id
+        - cluster_name
+        - endpoint
+        - region
+      endpointValues:
+        - PUBLIC_ENDPOINT
+        - PRIVATE_ENDPOINT
+      providerExtensionsAllowed: true
+    containerRegistry:
+      nullable: true
+      requiredKeys:
+        - id
+        - login_server
+  supportLevels:
+    - planned
+    - experimental
+    - implemented
 providers:
   - name: oci
     status: implemented

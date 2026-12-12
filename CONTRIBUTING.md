@@ -88,7 +88,8 @@ Follow the OCI layout: `terraform/<provider>/bootstrap-state` and
 `terraform/<provider>/foundation`, with a self-contained provider module under
 `terraform/modules/`. Add the provider to `terraform/provider-contract.yaml`,
 map provider terminology to the contract semantics and publish the normalized
-`provider_contract` output. The module needs its own SemVer, manifest,
+`provider_contract` output. A new provider starts as `experimental` and moves
+to `implemented` only with live integration evidence. The module needs its own SemVer, manifest,
 changelog, license, example and Terraform tests. `mise run ci:terraform` must
 validate its standalone package before the provider can be marked implemented.
 
