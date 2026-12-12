@@ -118,6 +118,7 @@ run "production_contract" {
     condition = (
       azurerm_role_assignment.control_plane_subnet.role_definition_name == "Network Contributor" &&
       azurerm_role_assignment.control_plane_ingress_ip.role_definition_name == "Network Contributor" &&
+      azurerm_role_assignment.control_plane_kubelet_identity.role_definition_name == "Managed Identity Operator" &&
       keys(azurerm_role_assignment.cluster_admin) == ["00000000-0000-0000-0000-000000000002"]
     )
     error_message = "The control plane identity and the Terraform caller must receive their roles."
@@ -178,6 +179,68 @@ run "single_pool_evaluation" {
     condition     = length(azurerm_role_assignment.cluster_admin) == 2 && azurerm_public_ip.ingress.domain_name_label == "example-eval"
     error_message = "Explicit cluster administrators and DNS labels must replace the defaults."
   }
+}
+
+run "container_registry_enabled" {
+  command = plan
+
+  variables {
+    container_registry = {
+      enabled = true
+    }
+  }
+
+  override_resource {
+    target          = azurerm_user_assigned_identity.kubelet
+    override_during = plan
+    values = {
+      id           = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/example-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/example-prod-kubelet"
+      client_id    = "00000000-0000-0000-0000-000000000006"
+      principal_id = "00000000-0000-0000-0000-000000000007"
+    }
+  }
+
+  assert {
+    condition = (
+      azurerm_container_registry.this[0].sku == "Basic" &&
+      azurerm_container_registry.this[0].admin_enabled == false &&
+      startswith(azurerm_container_registry.this[0].name, "exampleprod") &&
+      length(azurerm_container_registry.this[0].name) == 17
+    )
+    error_message = "The registry must be Basic by default, without admin credentials and with a derived unique name."
+  }
+
+  assert {
+    condition     = azurerm_role_assignment.kubelet_acr_pull[0].role_definition_name == "AcrPull" && azurerm_role_assignment.kubelet_acr_pull[0].principal_id == "00000000-0000-0000-0000-000000000007"
+    error_message = "The kubelet identity must receive AcrPull on the registry."
+  }
+
+  assert {
+    condition     = output.provider_contract.capabilities.container_registry == true && output.provider_contract.container_registry != null
+    error_message = "An enabled registry must appear in the provider contract."
+  }
+}
+
+run "container_registry_disabled_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(azurerm_container_registry.this) == 0 && length(azurerm_role_assignment.kubelet_acr_pull) == 0 && output.container_registry == null
+    error_message = "The registry must be opt-in."
+  }
+}
+
+run "reject_invalid_registry_name" {
+  command = plan
+
+  variables {
+    container_registry = {
+      enabled = true
+      name    = "not-valid"
+    }
+  }
+
+  expect_failures = [var.container_registry]
 }
 
 run "reject_private_api_endpoint" {

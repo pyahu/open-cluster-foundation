@@ -23,6 +23,11 @@ system_node_pool = {
 
 node_pools = {}
 
+container_registry = {
+  enabled = true
+  sku     = "Basic"
+}
+
 tags = {
   project     = "pyahu"
   environment = "evaluation"

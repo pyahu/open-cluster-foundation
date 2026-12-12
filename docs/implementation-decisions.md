@@ -91,7 +91,10 @@ installation.
 
 The control plane uses a user-assigned identity so its Network Contributor
 grants on the node subnet and the ingress public IP exist before the cluster
-configures them. Terraform owns the node subnet network security group. The
+configures them. Kubelet also uses a Terraform-created identity, with Managed
+Identity Operator for the control plane, so AcrPull on the optional registry
+is granted before the first node pulls an image instead of after AKS creates
+its own kubelet identity. Terraform owns the node subnet network security group. The
 AKS cloud controller owns a separate group in the node resource group and adds
 the rules for each LoadBalancer Service, so Terraform and the controller never
 edit the same rule set; traffic must be allowed by both.

@@ -43,9 +43,13 @@ output "control_plane_identity" {
   }
 }
 
-output "kubelet_identity_object_id" {
-  description = "Object ID of the AKS-created kubelet identity that pulls images."
-  value       = one(azurerm_kubernetes_cluster.this.kubelet_identity[*].object_id)
+output "kubelet_identity" {
+  description = "User-assigned managed identity used by kubelet to pull images."
+  value = {
+    id           = azurerm_user_assigned_identity.kubelet.id
+    client_id    = azurerm_user_assigned_identity.kubelet.client_id
+    principal_id = azurerm_user_assigned_identity.kubelet.principal_id
+  }
 }
 
 output "ingress_public_ip" {
@@ -64,6 +68,15 @@ output "ingress_service_annotations" {
     "service.beta.kubernetes.io/azure-pip-name"                     = azurerm_public_ip.ingress.name
     "service.beta.kubernetes.io/azure-load-balancer-resource-group" = var.resource_group_name
   }
+}
+
+output "container_registry" {
+  description = "Azure Container Registry created for the cluster, or null when container_registry.enabled is false."
+  value = var.container_registry.enabled ? {
+    id           = azurerm_container_registry.this[0].id
+    name         = azurerm_container_registry.this[0].name
+    login_server = azurerm_container_registry.this[0].login_server
+  } : null
 }
 
 output "kubeconfig" {
@@ -124,7 +137,7 @@ output "provider_contract" {
       cluster_autoscaler    = false
       control_plane_logging = false
       network_flow_logging  = false
-      container_registry    = false
+      container_registry    = var.container_registry.enabled
     }
     kubeconfig = {
       cluster_id          = azurerm_kubernetes_cluster.this.id
@@ -134,6 +147,9 @@ output "provider_contract" {
       resource_group_name = var.resource_group_name
       subscription_id     = data.azurerm_client_config.current.subscription_id
     }
-    container_registry = null
+    container_registry = var.container_registry.enabled ? {
+      id           = azurerm_container_registry.this[0].id
+      login_server = azurerm_container_registry.this[0].login_server
+    } : null
   }
 }

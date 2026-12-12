@@ -30,6 +30,10 @@ The caller provides an existing resource group. The module creates:
   load balancer, so the address survives Service recreation.
 - A user-assigned managed identity for the control plane with Network
   Contributor on the node subnet and the ingress IP.
+- A user-assigned managed identity for kubelet. The control plane receives
+  Managed Identity Operator on it.
+- Optionally, an Azure Container Registry with AcrPull for the kubelet
+  identity, so nodes pull private images without credentials.
 - An AKS cluster with a public API endpoint restricted to
   `api_endpoint_allowed_cidrs`, Microsoft Entra ID authentication, Azure RBAC
   for Kubernetes authorization and local accounts disabled.
@@ -41,6 +45,7 @@ The caller provides an existing resource group. The module creates:
 | --- | --- |
 | Azure CNI Overlay with Cilium | Cilium enforces Kubernetes NetworkPolicy, which the OCF base depends on. Overlay keeps pod addresses out of the virtual network. |
 | User-assigned control plane identity | It exists before the cluster, so its role assignments are in place when AKS first configures the network. |
+| User-assigned kubelet identity | AcrPull is granted before the nodes exist, so the first image pull does not race the role assignment. |
 | Entra ID with Azure RBAC, no local accounts | Access is granted and revoked as Azure role assignments; there is no static admin certificate in a kubeconfig. |
 | Explicit patch version and no automatic upgrade channel | Kubernetes changes only through a reviewed plan. Node images still update weekly in `node_os_maintenance_window`. |
 | Standard load balancer outbound | A stable egress IP without a NAT Gateway charge. |
@@ -61,6 +66,15 @@ contract used by the CloudNativePG examples.
 
 Lower `max_pods` on small nodes: AKS reserves kubelet memory in proportion to
 it.
+
+## Container registry
+
+`container_registry = { enabled = true }` creates a registry with admin
+credentials disabled. Its name defaults to the cluster name without hyphens
+plus a short deterministic suffix, because registry names are global. `Basic`
+is the cheapest tier; new Azure free accounts include one `Standard` registry
+for 12 months. The `container_registry` output and the optional contract
+field carry its `login_server`.
 
 ## Not implemented
 

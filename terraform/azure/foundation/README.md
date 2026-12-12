@@ -66,4 +66,6 @@ balancer are billed while they exist.
   `<label>.<region>.cloudapp.azure.com` name for Envoy Gateway.
 - `ingress_service_annotations`: the annotations that bind the Envoy Service
   to that address.
+- `container_registry`: the registry `login_server` when
+  `container_registry.enabled` is true.
 - `provider_contract`: the normalized OCF contract.

@@ -25,5 +25,6 @@ module "foundation" {
   cluster_admin_principal_ids = var.cluster_admin_principal_ids
   node_os_maintenance_window  = var.node_os_maintenance_window
   ingress_dns_label           = var.ingress_dns_label
+  container_registry          = var.container_registry
   tags                        = var.tags
 }

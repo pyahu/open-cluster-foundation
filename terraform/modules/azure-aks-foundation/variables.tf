@@ -261,3 +261,23 @@ variable "tags" {
   description = "Tags applied to all Azure resources created by the module."
   type        = map(string)
 }
+
+variable "container_registry" {
+  description = "Optional Azure Container Registry. When enabled, the kubelet identity receives AcrPull on it so nodes pull private images without credentials."
+  type = object({
+    enabled = optional(bool, false)
+    sku     = optional(string, "Basic")
+    name    = optional(string)
+  })
+  default = {}
+
+  validation {
+    condition     = contains(["Basic", "Standard", "Premium"], var.container_registry.sku)
+    error_message = "container_registry.sku must be Basic, Standard or Premium."
+  }
+
+  validation {
+    condition     = var.container_registry.name == null || can(regex("^[a-zA-Z0-9]{5,50}$", coalesce(var.container_registry.name, "valid")))
+    error_message = "container_registry.name must contain 5-50 alphanumeric characters."
+  }
+}

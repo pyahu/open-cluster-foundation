@@ -29,6 +29,12 @@ resource "azurerm_kubernetes_cluster" "this" {
     identity_ids = [azurerm_user_assigned_identity.control_plane.id]
   }
 
+  kubelet_identity {
+    client_id                 = azurerm_user_assigned_identity.kubelet.client_id
+    object_id                 = azurerm_user_assigned_identity.kubelet.principal_id
+    user_assigned_identity_id = azurerm_user_assigned_identity.kubelet.id
+  }
+
   default_node_pool {
     name                         = "system"
     temporary_name_for_rotation  = "systemtmp"
@@ -75,6 +81,7 @@ resource "azurerm_kubernetes_cluster" "this" {
   }
 
   depends_on = [
+    azurerm_role_assignment.control_plane_kubelet_identity,
     azurerm_role_assignment.control_plane_subnet,
     azurerm_role_assignment.control_plane_ingress_ip,
     azurerm_subnet_network_security_group_association.nodes,

@@ -38,9 +38,14 @@ output "control_plane_identity" {
   value       = module.foundation.control_plane_identity
 }
 
-output "kubelet_identity_object_id" {
-  description = "Object ID of the kubelet identity that pulls images."
-  value       = module.foundation.kubelet_identity_object_id
+output "kubelet_identity" {
+  description = "User-assigned managed identity used by kubelet to pull images."
+  value       = module.foundation.kubelet_identity
+}
+
+output "container_registry" {
+  description = "Azure Container Registry created for the cluster, or null."
+  value       = module.foundation.container_registry
 }
 
 output "ingress_public_ip" {

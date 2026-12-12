@@ -44,6 +44,13 @@ mock_provider "azurerm" {
     }
   }
 
+  mock_resource "azurerm_container_registry" {
+    defaults = {
+      id           = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/example-prod/providers/Microsoft.ContainerRegistry/registries/exampleprodregistry"
+      login_server = "exampleprodregistry.azurecr.io"
+    }
+  }
+
   mock_resource "azurerm_kubernetes_cluster" {
     defaults = {
       id                  = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/example-prod/providers/Microsoft.ContainerService/managedClusters/example-prod"
@@ -91,6 +98,26 @@ run "recommended_defaults" {
   assert {
     condition     = output.node_resource_group == "example-prod-nodes"
     error_message = "The entrypoint must expose the AKS node resource group."
+  }
+}
+
+run "container_registry" {
+  command = apply
+
+  variables {
+    container_registry = {
+      enabled = true
+    }
+  }
+
+  assert {
+    condition     = output.container_registry.login_server == "exampleprodregistry.azurecr.io" && output.provider_contract.container_registry.login_server == "exampleprodregistry.azurecr.io"
+    error_message = "An enabled registry must be published by the entrypoint and the provider contract."
+  }
+
+  assert {
+    condition     = output.kubelet_identity.principal_id == "00000000-0000-0000-0000-000000000005"
+    error_message = "The entrypoint must expose the kubelet identity that receives AcrPull."
   }
 }
 

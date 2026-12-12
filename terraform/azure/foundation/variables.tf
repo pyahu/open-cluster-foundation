@@ -152,6 +152,16 @@ variable "ingress_dns_label" {
   default     = null
 }
 
+variable "container_registry" {
+  description = "Optional Azure Container Registry with AcrPull for the kubelet identity."
+  type = object({
+    enabled = optional(bool, false)
+    sku     = optional(string, "Basic")
+    name    = optional(string)
+  })
+  default = {}
+}
+
 variable "tags" {
   description = "Tags applied to all Azure resources."
   type        = map(string)
