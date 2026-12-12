@@ -34,14 +34,14 @@ generate_azure_kubeconfig() {
   umask 077
   mkdir -p "$(dirname "$kubeconfig_path")"
 
-  log "writing kubeconfig to ${kubeconfig_path}"
+  log "writing kubeconfig to ${kubeconfig_path}" >&2
   az aks get-credentials \
     --subscription "$subscription_id" \
     --resource-group "$resource_group" \
     --name "$cluster_name" \
     --file "$kubeconfig_path" \
     --overwrite-existing \
-    --only-show-errors
-  kubelogin convert-kubeconfig --login azurecli --kubeconfig "$kubeconfig_path"
+    --only-show-errors >&2
+  kubelogin convert-kubeconfig --login azurecli --kubeconfig "$kubeconfig_path" >&2
   printf '%s\n' "$kubeconfig_path"
 }
