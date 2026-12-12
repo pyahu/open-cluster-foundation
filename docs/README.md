@@ -37,7 +37,8 @@ increasing retention.
 
 Read the [provider contract](provider-contract.md). A provider is only marked
 implemented after its module, package, tests and integration evidence meet the
-same contract used by OCI.
+same contract used by OCI. [Azure](azure.md) is the first experimental
+provider and shows what an experimental provider documents.
 
 ## First walkthrough
 
@@ -130,6 +131,7 @@ Terraform plan or understand the target cluster.
 | High availability | [Production HA](production-ha.md) |
 | Capacity and cost | [Capacity planning](capacity-planning.md) |
 | OCI network hardening | [OCI hardening](oci-hardening.md) |
+| Experimental Azure provider | [Azure provider](azure.md) |
 | Operations and recovery | [Lifecycle](lifecycle.md) |
 | Design rationale | [Implementation decisions](implementation-decisions.md) |
 | Cloud module requirements | [Provider contract](provider-contract.md) |

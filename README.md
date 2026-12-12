@@ -12,7 +12,8 @@ small set of `mise` tasks so operators can review every change before applying
 it.
 
 Oracle Cloud Infrastructure (OCI) is the only cloud implemented today, with OKE,
-its managed Kubernetes service. The Kubernetes layer is kept separate from the
+its managed Kubernetes service. Azure with AKS is experimental: it can be
+evaluated but has no live evidence yet and is not supported. The Kubernetes layer is kept separate from the
 cloud module so more providers can be added without forking the cluster services.
 
 ## What you get
@@ -33,6 +34,7 @@ review and adaptation.
 | --- | --- |
 | Cloud | OCI available (OKE) |
 | Kubernetes | Designed for 1.30 or newer, tested end to end on 1.36.1 |
+| Azure | Experimental (AKS), not supported; see [Azure provider](docs/azure.md) |
 | Other clouds | Magalu Cloud and DigitalOcean planned |
 | License | MIT |
 
@@ -140,6 +142,7 @@ Start with the guide that matches your goal:
 | Plan high availability | [Production HA](docs/production-ha.md) |
 | Operate, recover or uninstall | [Lifecycle](docs/lifecycle.md) |
 | Understand design choices | [Implementation decisions](docs/implementation-decisions.md) |
+| Evaluate the experimental Azure provider | [Azure provider](docs/azure.md) |
 | Add another cloud | [Provider contract](docs/provider-contract.md) |
 
 Component versions and compatibility tables are generated from the same
@@ -148,7 +151,8 @@ after changing those sources.
 
 ## What OCF does not claim
 
-- It is not multi cloud yet. Only OCI has an implemented Terraform module.
+- It is not multi cloud yet. Only OCI has an implemented Terraform module;
+  the Azure module is experimental.
 - A passing test suite does not replace a review of security, cost, recovery
   objectives or local compliance requirements.
 - Example stateful resources need sizing, credentials and retention policies

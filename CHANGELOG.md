@@ -33,6 +33,9 @@ tags (`vYYYY.M.PATCH`).
   and kubeconfig generation with the Azure CLI and Microsoft's `kubelogin`,
   both pinned in `mise.toml`.
 - An optional Azure Container Registry in the Azure module.
+- [Azure provider](docs/azure.md) guide with the experimental status, the OCI
+  mapping, the evaluation path, what works without object storage, the billed
+  resources and what is missing.
 - The Kubernetes base detects the cluster provider from node provider IDs,
   accepts `--provider`, skips its metrics-server on AKS and ships the Azure
   Envoy Gateway binding in `resources/azure/envoyproxy-azure-lb.yaml`. The kubelet

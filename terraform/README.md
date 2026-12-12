@@ -1,7 +1,8 @@
 # Terraform
 
-OCI foundation and reusable Terraform module. Other providers are design
-targets, not supported implementations.
+OCI foundation and reusable Terraform module, plus an experimental Azure
+foundation. Experimental and planned providers are not supported
+implementations.
 
 Provider folders own provider-specific bootstrap, networking, cluster and state
 instructions. Shared implementation details live under [`modules/`](modules).
@@ -12,6 +13,8 @@ Current providers:
 | --- | --- | --- |
 | OCI | [`oci/bootstrap-state`](oci/bootstrap-state/README.md) | Implemented |
 | OCI | [`oci/foundation`](oci/foundation/README.md) | Implemented |
+| Azure | [`azure/bootstrap-state`](azure/bootstrap-state/README.md) | Experimental |
+| Azure | [`azure/foundation`](azure/foundation/README.md) | Experimental |
 | Magalu Cloud | `magalu/*` | Planned |
 | DigitalOcean | `digitalocean/*` | Planned |
 

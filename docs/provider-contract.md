@@ -1,10 +1,12 @@
 # Terraform provider contract
 
 Open Cluster Foundation currently implements one cloud foundation: OCI OKE.
-The Kubernetes production base can run on conformant Kubernetes clusters, but
-that portability does not make the Terraform layer multi-cloud. Magalu Cloud
-and DigitalOcean remain roadmap entries until their modules pass the same
-contract and provider-specific integration evidence exists.
+Azure AKS is experimental: its module passes the static contract checks but
+has no integration evidence. The Kubernetes production base can run on
+conformant Kubernetes clusters, but that portability does not make the
+Terraform layer multi-cloud. Magalu Cloud and DigitalOcean remain roadmap
+entries until their modules pass the same contract and provider-specific
+integration evidence exists.
 
 The machine-readable contract is
 [`terraform/provider-contract.yaml`](../terraform/provider-contract.yaml).

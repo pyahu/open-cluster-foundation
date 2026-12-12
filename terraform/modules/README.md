@@ -13,8 +13,10 @@ Current modules:
 | Module | Purpose |
 | --- | --- |
 | [`oci-oke-foundation`](oci-oke-foundation) | OCI networking, OKE cluster and node pool foundation. |
+| [`azure-aks-foundation`](azure-aks-foundation) | Experimental Azure networking, AKS cluster, node pool and registry foundation. |
 
 The current repository name and monorepo layout do not satisfy the public
 Terraform Registry repository contract. `scripts/package-terraform-module.sh`
-builds the standalone source tree intended for
-`terraform-oci-oke-foundation`; it does not publish it.
+builds the standalone source trees intended for
+`terraform-oci-oke-foundation` and `terraform-azurerm-aks-foundation`; it does
+not publish them.
