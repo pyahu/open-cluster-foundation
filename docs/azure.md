@@ -12,12 +12,16 @@ that AKS accepts the configuration or that the Kubernetes base works on it.
   virtual network, node subnet and network security group, ingress public IP,
   control plane identity, AKS with Azure CNI Overlay and Cilium, Microsoft
   Entra ID with Azure RBAC, a system node pool and optional user node pools.
+- [`terraform/azure/bootstrap-state`](../terraform/azure/bootstrap-state/README.md):
+  the Storage account for remote state, reachable only with Microsoft Entra ID
+  from allowlisted addresses.
+- [`terraform/azure/foundation`](../terraform/azure/foundation/README.md):
+  the entrypoint that creates the cluster resource group and calls the module.
 
 ## What is missing
 
 - Live integration evidence: an apply, a base installation, a workload test
   and a destroy.
-- The remote state bootstrap and the `terraform/azure/foundation` entrypoint.
 - `mise` tasks and kubeconfig generation with `kubelogin`.
 - The Kubernetes base adjustments for AKS: the Envoy Gateway binding to the
   Azure load balancer and the managed metrics-server.

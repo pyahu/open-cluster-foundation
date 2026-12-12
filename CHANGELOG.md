@@ -26,6 +26,9 @@ tags (`vYYYY.M.PATCH`).
   Entra ID with Azure RBAC, system and user node pools and mock contract
   tests. It has no live evidence yet; [Azure provider](docs/azure.md) lists
   what is missing.
+- Experimental Azure stacks: `terraform/azure/bootstrap-state` keeps remote
+  state in a Storage account with Entra-only access behind a deny-by-default
+  firewall. `terraform/azure/foundation` creates the AKS cluster.
 - A final remediation report with validation evidence, a read-only production
   compatibility snapshot, a task record and candid remaining limitations.
 - An Astro landing page and Starlight documentation with getting started, CLI

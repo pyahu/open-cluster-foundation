@@ -1,0 +1,30 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "centralindia"
+
+cluster_name       = "ocf-azure-eval"
+kubernetes_version = "1.36.1"
+sku_tier           = "Free"
+
+api_endpoint_allowed_cidrs = [
+  "203.0.113.10/32",
+]
+
+ingress_allowed_cidrs = [
+  "0.0.0.0/0",
+]
+
+system_node_pool = {
+  vm_size              = "Standard_D2as_v5"
+  size                 = 2
+  max_pods             = 40
+  os_disk_size_gb      = 64
+  only_critical_addons = false
+}
+
+node_pools = {}
+
+tags = {
+  project     = "pyahu"
+  environment = "evaluation"
+  managed_by  = "terraform"
+}
