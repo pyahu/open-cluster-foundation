@@ -8,6 +8,9 @@ tags (`vYYYY.M.PATCH`).
 
 ### Changed
 
+- `ci:terraform` and `ci:supply-chain` discover Terraform stacks, tests and
+  instance templates instead of listing the OCI paths.
+
 - The Pyahu mark and name in the site header and footer link to pyahu.io; the
   product's name links to this site's home.
 
