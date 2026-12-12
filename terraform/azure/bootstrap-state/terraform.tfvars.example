@@ -1,0 +1,13 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "centralindia"
+name_prefix     = "ocfazure"
+
+allowed_cidrs = [
+  "203.0.113.10/32",
+]
+
+tags = {
+  project     = "pyahu"
+  environment = "foundation"
+  managed_by  = "terraform"
+}
