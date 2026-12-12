@@ -81,6 +81,37 @@ The reserved `node-role.kubernetes.io` label prefix cannot be supplied through
 kubelet self-labeling; the node-pool helper adds the role label through the
 Kubernetes API after nodes join.
 
+## Azure ownership boundaries
+
+The Azure provider is experimental. Its AKS module uses Azure CNI Overlay with
+Cilium because the OCF base depends on enforced NetworkPolicy and overlay pod
+addresses do not consume the virtual network. The kind E2E suite enforces the
+same policies with Calico, so Cilium semantics are confirmed only by a live
+installation.
+
+The control plane uses a user-assigned identity so its Network Contributor
+grants on the node subnet and the ingress public IP exist before the cluster
+configures them. Terraform owns the node subnet network security group. The
+AKS cloud controller owns a separate group in the node resource group and adds
+the rules for each LoadBalancer Service, so Terraform and the controller never
+edit the same rule set; traffic must be allowed by both.
+
+The ingress public IP is a Terraform resource in the cluster resource group,
+bound to the Envoy Service by annotation. The address and its Azure DNS name
+survive Service recreation. The cluster depends on the IP's role assignment,
+so a destroy removes the cluster and its load balancer before the IP.
+
+`.trivyignore.yaml` accepts `AZU-0047` only for
+`modules/azure-aks-foundation/security.tf`. That rule admits TCP 80 and 443
+from `ingress_allowed_cidrs`, which defaults to every address because the
+gateway serves public HTTP and HTTPS. Restrict the variable for private
+gateways. Any other unrestricted rule still fails the scan.
+
+Microsoft Entra ID with Azure RBAC replaces local accounts, so access is
+granted and revoked as role assignments and kubeconfigs hold no static
+credential. Kubernetes versions are pinned with a patch and change only
+through a reviewed plan; node images update weekly in the maintenance window.
+
 ## Profiles and defaults
 
 The `starter` profile installs the edge, certificates, GitOps and complete

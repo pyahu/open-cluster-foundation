@@ -120,6 +120,7 @@ run_trivy() {
     --exit-code 1
     --skip-dirs .terraform
     --skip-version-check
+    --ignorefile "${OCF_ROOT}/.trivyignore.yaml"
   )
 
   for target in terraform kubernetes/production-base test/e2e; do

@@ -1,0 +1,5 @@
+misconfigurations:
+  - id: AZU-0047
+    paths:
+      - modules/azure-aks-foundation/security.tf
+    statement: The node subnet admits TCP 80 and 443 from ingress_allowed_cidrs for the public Envoy Gateway; see docs/implementation-decisions.md#azure-ownership-boundaries.
