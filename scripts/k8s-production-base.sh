@@ -7,6 +7,7 @@ source "${SCRIPT_DIR}/lib/common.sh"
 source "${SCRIPT_DIR}/lib/k8s-config.sh"
 source "${SCRIPT_DIR}/lib/k8s-installation.sh"
 source "${SCRIPT_DIR}/lib/k8s-secrets.sh"
+source "${SCRIPT_DIR}/lib/k8s-provider.sh"
 
 ACTION="${1:-check}"
 shift || true
@@ -20,13 +21,14 @@ OBSERVABILITY_SCOPE="${OCF_OBSERVABILITY_SCOPE:-auto}"
 IDENTITY_ACCESS_MODE="${OCF_IDENTITY_ACCESS_MODE:-auto}"
 CACHE_ACCESS_MODE="${OCF_CACHE_ACCESS_MODE:-auto}"
 GRAFANA_DATABASE_CIDRS="${OCF_GRAFANA_DATABASE_CIDRS:-}"
+CLUSTER_PROVIDER="${OCF_CLUSTER_PROVIDER:-auto}"
 
 usage() {
   cat <<'EOF'
 Usage:
-  scripts/k8s-production-base.sh check [--mode auto|fresh|upgrade] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy]
-  scripts/k8s-production-base.sh render [--environment starter|production|production-ha|production-data|default|all-components] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy]
-  scripts/k8s-production-base.sh apply [--environment starter|production|production-ha|production-data|default|all-components] [--mode auto|fresh|upgrade] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy] [--allow-environment-change] [--yes]
+  scripts/k8s-production-base.sh check [--mode auto|fresh|upgrade] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy] [--provider auto|oci|azure|generic]
+  scripts/k8s-production-base.sh render [--environment starter|production|production-ha|production-data|default|all-components] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy] [--provider auto|oci|azure|generic]
+  scripts/k8s-production-base.sh apply [--environment starter|production|production-ha|production-data|default|all-components] [--mode auto|fresh|upgrade] [--network-policies auto|enforce|preserve] [--observability-scope auto|trusted|legacy] [--identity-access auto|sso|legacy] [--cache-access auto|acl|legacy] [--provider auto|oci|azure|generic] [--allow-environment-change] [--yes]
 
 Environment:
   ACME_EMAIL              Optional. If set, Let's Encrypt issuers are created with this email.
@@ -37,6 +39,9 @@ Environment:
   OCF_OBSERVABILITY_SCOPE Observability discovery scope. Defaults to "auto".
   OCF_IDENTITY_ACCESS_MODE Identity access mode. Defaults to "auto".
   OCF_CACHE_ACCESS_MODE   Cache access mode. Defaults to "auto".
+  OCF_CLUSTER_PROVIDER    Cluster provider: auto, oci, azure or generic. Defaults
+                          to "auto", detected from node provider IDs; render
+                          without a cluster uses "generic".
   OCF_GRAFANA_DATABASE_CIDRS
                           Comma-separated PostgreSQL CIDRs required by production-ha.
   OCF_ALLOW_ENVIRONMENT_CHANGE=true
@@ -77,6 +82,11 @@ while [[ $# -gt 0 ]]; do
     --cache-access)
       CACHE_ACCESS_MODE="${2:-}"
       [[ -n "$CACHE_ACCESS_MODE" ]] || die "--cache-access requires a value"
+      shift
+      ;;
+    --provider)
+      CLUSTER_PROVIDER="${2:-}"
+      [[ -n "$CLUSTER_PROVIDER" ]] || die "--provider requires a value"
       shift
       ;;
     --allow-environment-change)
@@ -158,6 +168,16 @@ preflight() {
   kubectl get nodes -o wide
   check_default_storage_class
   kubectl auth can-i '*' '*' --all-namespaces >/dev/null || die "current identity does not have cluster-admin-like permissions"
+  resolve_current_cluster_provider
+}
+
+resolve_current_cluster_provider() {
+  local detected_provider
+
+  detected_provider="$(cluster_provider_from_ids "$(current_cluster_provider_ids)")"
+  CLUSTER_PROVIDER="$(resolve_cluster_provider "$CLUSTER_PROVIDER" "$detected_provider")"
+  export OCF_CLUSTER_PROVIDER="$CLUSTER_PROVIDER"
+  log "cluster provider: ${CLUSTER_PROVIDER} (detected ${detected_provider})"
 }
 
 check_high_availability_topology() {
@@ -312,6 +332,9 @@ render() {
   if [[ "$render_observability_scope" == "trusted" && "$render_network_policy_mode" != "enforce" ]]; then
     die "trusted observability requires enforced NetworkPolicies"
   fi
+  CLUSTER_PROVIDER="$(resolve_cluster_provider "$CLUSTER_PROVIDER" generic)"
+  export OCF_CLUSTER_PROVIDER="$CLUSTER_PROVIDER"
+  log "cluster provider: ${CLUSTER_PROVIDER}"
   export OCF_OBSERVABILITY_SCOPE="$render_observability_scope"
   export OCF_IDENTITY_ACCESS_MODE="$render_identity_access_mode"
   export OCF_CACHE_ACCESS_MODE="$render_cache_access_mode"

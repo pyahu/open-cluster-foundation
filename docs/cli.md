@@ -78,6 +78,12 @@ the unrelated OIDC plugin with the same command name does not work with AKS.
 
 ## Kubernetes base
 
+The base detects the cloud from the node provider IDs of the current context
+and logs it: `azure`, `oci` or `generic`. Pass `--provider` to state it
+explicitly; a value that contradicts the nodes stops the run. `render` has no
+cluster and uses `generic` unless `--provider` is set. On `azure`, OCF does not
+install metrics-server because AKS manages its own.
+
 | Task | Purpose |
 | --- | --- |
 | `mise run k8s:base:check` | Detect the target state and run preflight checks |

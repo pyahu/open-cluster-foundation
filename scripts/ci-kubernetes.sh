@@ -56,6 +56,21 @@ for environment in starter production production-ha production-data default all-
     "${WORK_DIR}/rendered-${environment}.yaml"
 done
 
+log "rendering helmfile environment production for the azure cluster provider"
+(cd "$BASE_DIR" && OCF_CLUSTER_PROVIDER=azure helmfile -f helmfile.yaml.gotmpl -e production template) \
+  >"${WORK_DIR}/rendered-production-azure.yaml"
+kubeconform -strict -summary \
+  -schema-location default \
+  -schema-location "$CRD_CATALOG" \
+  -ignore-missing-schemas \
+  "${WORK_DIR}/rendered-production-azure.yaml"
+metrics_server_deployments() {
+  yq ea '[select(.kind == "Deployment" and .metadata.name == "metrics-server")] | length' "$1"
+}
+[[ "$(metrics_server_deployments "${WORK_DIR}/rendered-production.yaml")" == "1" ]] || die "production must install metrics-server on generic and OCI clusters"
+[[ "$(metrics_server_deployments "${WORK_DIR}/rendered-production-azure.yaml")" == "0" ]] || die "AKS manages metrics-server; the azure cluster provider must not install it"
+[[ "$(yq ea '[select(.kind == "Deployment")] | length' "${WORK_DIR}/rendered-production-azure.yaml")" == "$(( $(yq ea '[select(.kind == "Deployment")] | length' "${WORK_DIR}/rendered-production.yaml") - 1 ))" ]] || die "the azure cluster provider must only remove metrics-server from production"
+
 PRODUCTION_HA_RENDER="${WORK_DIR}/rendered-production-ha.yaml"
 ha_placement_violations="$(yq ea '[
   select(.kind == "Deployment" or .kind == "StatefulSet") |

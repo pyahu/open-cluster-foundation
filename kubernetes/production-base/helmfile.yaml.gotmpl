@@ -27,6 +27,7 @@ environments:
 {{- $observabilityScope := env "OCF_OBSERVABILITY_SCOPE" | default "trusted" -}}
 {{- $identityAccessMode := env "OCF_IDENTITY_ACCESS_MODE" | default "sso" -}}
 {{- $cacheAccessMode := env "OCF_CACHE_ACCESS_MODE" | default "acl" -}}
+{{- $clusterProvider := env "OCF_CLUSTER_PROVIDER" | default "generic" -}}
 helmDefaults:
   atomic: true
   cleanupOnFail: true
@@ -170,7 +171,7 @@ releases:
     namespace: kube-system
     labels:
       profile: observability
-    installed: {{ .Values.profiles.observability }}
+    installed: {{ and .Values.profiles.observability (ne $clusterProvider "azure") }}
     chart: metrics-server/metrics-server
     version: {{ $versions.components.metricsServer.chartVersion | quote }}
     values:

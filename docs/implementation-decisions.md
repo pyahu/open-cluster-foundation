@@ -110,6 +110,14 @@ from `ingress_allowed_cidrs`, which defaults to every address because the
 gateway serves public HTTP and HTTPS. Restrict the variable for private
 gateways. Any other unrestricted rule still fails the scan.
 
+The Kubernetes base learns the cloud from `spec.providerID` on the nodes
+instead of from a flag the operator could forget. Only differences that would
+break an installation depend on it: AKS always runs a managed metrics-server
+in `kube-system`, so the `azure` provider skips the OCF release that would
+collide with it. The load balancer binding stays an explicit, reviewed step
+per cloud, in `resources/oci/` and `resources/azure/`, because it needs
+Terraform outputs and changes the public address.
+
 Microsoft Entra ID with Azure RBAC replaces local accounts, so access is
 granted and revoked as role assignments and kubeconfigs hold no static
 credential. Kubernetes versions are pinned with a patch and change only
