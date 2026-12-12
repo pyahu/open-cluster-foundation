@@ -45,12 +45,15 @@ Set `subscription_id`, `location` and `allowed_cidrs` in `terraform.tfvars`.
 that runs Terraform (`curl -fsSL https://ifconfig.me`); the storage firewall
 denies everything else.
 
+From the repository root:
+
 ```sh
-terraform init
-terraform plan -out=tfplan
-terraform apply tfplan
-terraform output -raw backend_hcl > ../foundation/backend.hcl
+mise run azure:state:plan
+mise run azure:state:apply
 ```
+
+The apply task shows the plan, asks for confirmation and writes
+`terraform/azure/foundation/backend.hcl` from the `backend_hcl` output.
 
 ## 3. Security notes
 

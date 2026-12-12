@@ -29,6 +29,9 @@ tags (`vYYYY.M.PATCH`).
 - Experimental Azure stacks: `terraform/azure/bootstrap-state` keeps remote
   state in a Storage account with Entra-only access behind a deny-by-default
   firewall. `terraform/azure/foundation` creates the AKS cluster.
+- Experimental `azure:*` mise tasks for state, cluster plan, apply, destroy
+  and kubeconfig generation with the Azure CLI and Microsoft's `kubelogin`,
+  both pinned in `mise.toml`.
 - An optional Azure Container Registry in the Azure module. The kubelet
   identity is created by Terraform and receives AcrPull before nodes start.
 - A final remediation report with validation evidence, a read-only production

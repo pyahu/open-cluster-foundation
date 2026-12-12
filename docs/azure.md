@@ -18,12 +18,13 @@ that AKS accepts the configuration or that the Kubernetes base works on it.
   from allowlisted addresses.
 - [`terraform/azure/foundation`](../terraform/azure/foundation/README.md):
   the entrypoint that creates the cluster resource group and calls the module.
+- `mise run azure:*` tasks for state, cluster plan, apply, destroy and a
+  `kubelogin` kubeconfig. See the [CLI guide](cli.md#azure-experimental).
 
 ## What is missing
 
 - Live integration evidence: an apply, a base installation, a workload test
   and a destroy.
-- `mise` tasks and kubeconfig generation with `kubelogin`.
 - The Kubernetes base adjustments for AKS: the Envoy Gateway binding to the
   Azure load balancer and the managed metrics-server.
 - Private API endpoint, diagnostic and flow logs, cluster autoscaler, workload

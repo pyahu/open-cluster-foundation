@@ -50,14 +50,29 @@ system pool reserved for AKS add-ons and three `Standard_D4as_v5` workers.
 
 ## 4. Plan and apply
 
+From the repository root:
+
 ```sh
-terraform init -backend-config=backend.hcl
-terraform plan -out=tfplan
-terraform apply tfplan
+mise run azure:cluster:plan
+mise run azure:cluster:apply
+mise run azure:kubeconfig
+export KUBECONFIG="$HOME/.kube/<cluster-name>.yaml"
+kubectl get nodes
 ```
 
 Review the plan before applying it. Every node, disk, public IP and the load
-balancer are billed while they exist.
+balancer are billed while they exist. The kubeconfig holds no credential: on
+first use `kubelogin` takes a token from the `az login` session. The cluster
+accepts it only for identities with an AKS RBAC role.
+
+To remove everything this stack created:
+
+```sh
+mise run azure:cluster:destroy
+```
+
+It plans the destruction, shows the plan and applies it only after you type
+`apply`. The state account from bootstrap-state is kept.
 
 ## 5. Outputs
 

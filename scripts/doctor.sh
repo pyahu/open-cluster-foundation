@@ -46,6 +46,8 @@ check_required python3 'python3 --version'
 check_required kustomize 'kustomize version'
 
 check_optional oci 'oci --version' 'required for OCI provisioning tasks'
+check_optional az 'az version --output json | jq -r ".\"azure-cli\""' 'required for experimental Azure provisioning tasks'
+check_optional kubelogin 'kubelogin --version | grep -m1 "git hash"' 'required for Azure AKS kubeconfigs'
 check_optional doctl 'doctl version | sed -n "1p"' 'required for future DigitalOcean tasks'
 check_optional mgc 'mgc --version 2>/dev/null || mgc version 2>/dev/null || printf "mgc installed\n"' 'required for future Magalu Cloud tasks'
 check_optional kubectx 'kubectx --help 2>/dev/null | sed -n "1p"; true' 'useful for switching Kubernetes contexts'

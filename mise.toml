@@ -17,6 +17,8 @@ k9s = "0.51.0"
 stern = "1.34.0"
 
 "pipx:oci-cli" = "3.88.0"
+"pipx:azure-cli" = "2.93.0"
+"aqua:Azure/kubelogin" = "0.2.22"
 doctl = "1.163.0"
 "github:MagaluCloud/mgccli" = "0.61.2"
 
@@ -72,6 +74,34 @@ run = "scripts/oci-instance.sh apply"
 [tasks."oci:instance:kubeconfig"]
 description = "Generate kubeconfig for a private local OCI foundation instance."
 run = "scripts/oci-instance.sh kubeconfig"
+
+[tasks."azure:state:plan"]
+description = "Initialize, validate and plan the experimental Azure Terraform remote state account."
+run = "scripts/azure-bootstrap-state.sh plan"
+
+[tasks."azure:state:apply"]
+description = "Apply the experimental Azure Terraform remote state account and write the foundation backend.hcl."
+run = "scripts/azure-bootstrap-state.sh apply"
+
+[tasks."azure:state:backend"]
+description = "Regenerate terraform/azure/foundation/backend.hcl from the bootstrap-state output."
+run = "scripts/azure-bootstrap-state.sh backend"
+
+[tasks."azure:cluster:plan"]
+description = "Initialize, validate and plan the experimental Azure AKS foundation."
+run = "scripts/azure-foundation.sh plan"
+
+[tasks."azure:cluster:apply"]
+description = "Apply the experimental Azure AKS foundation."
+run = "scripts/azure-foundation.sh apply"
+
+[tasks."azure:cluster:destroy"]
+description = "Plan, review and confirm the destruction of the experimental Azure AKS foundation."
+run = "scripts/azure-foundation.sh destroy"
+
+[tasks."azure:kubeconfig"]
+description = "Generate a kubelogin kubeconfig for the experimental Azure AKS foundation from Terraform output."
+run = "scripts/azure-foundation.sh kubeconfig"
 
 [tasks."k8s:base:check"]
 description = "Run preflight checks against the current Kubernetes context."

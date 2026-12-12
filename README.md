@@ -99,6 +99,7 @@ The tasks are grouped by intent:
 | Manage remote state | `oci:state:plan`, `oci:state:apply` |
 | Manage the OKE foundation | `oci:cluster:plan`, `oci:cluster:apply`, `oci:kubeconfig` |
 | Manage a private instance | `oci:instance:new`, `oci:instance:plan`, `oci:instance:apply`, `oci:instance:kubeconfig` |
+| Evaluate the experimental Azure provider | `azure:state:plan`, `azure:state:apply`, `azure:cluster:plan`, `azure:cluster:apply`, `azure:cluster:destroy`, `azure:kubeconfig` |
 | Inspect the Kubernetes base | `k8s:base:check`, `k8s:base:render` |
 | Install the Kubernetes base | `k8s:base:apply` |
 | Build, run or publish the website | `site:build`, `site:dev`, `site:deploy` |

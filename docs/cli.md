@@ -57,6 +57,25 @@ mise run oci:instance:apply -- production --yes
 mise run oci:instance:kubeconfig -- production
 ```
 
+## Azure (experimental)
+
+Azure is experimental: the tasks exist so the provider can be evaluated, not
+because it is supported. Read [Azure provider](azure.md) first.
+
+| Task | Purpose |
+| --- | --- |
+| `mise run azure:state:plan` | Validate and plan the remote state Storage account |
+| `mise run azure:state:apply` | Apply the state account and write `backend.hcl` |
+| `mise run azure:state:backend` | Recreate `backend.hcl` from Terraform output |
+| `mise run azure:cluster:plan` | Validate and plan the AKS foundation |
+| `mise run azure:cluster:apply` | Generate and apply a new foundation plan |
+| `mise run azure:cluster:destroy` | Plan the destruction of the foundation and apply it after confirmation |
+| `mise run azure:kubeconfig` | Generate a kubeconfig that signs in through `kubelogin` and the Azure CLI |
+
+The Azure tasks use the Azure CLI session from `az login`. `kubelogin` here is
+Microsoft's Azure plugin, pinned in `mise.toml` as `aqua:Azure/kubelogin`;
+the unrelated OIDC plugin with the same command name does not work with AKS.
+
 ## Kubernetes base
 
 | Task | Purpose |
