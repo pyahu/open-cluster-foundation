@@ -427,6 +427,23 @@ cp resources/oci/envoyproxy-nlb.yaml /tmp/envoyproxy-nlb.yaml
 kubectl apply -f /tmp/envoyproxy-nlb.yaml
 ```
 
+On Azure (experimental), bind Envoy Gateway to the static public IP that
+Terraform reserved, also before pointing DNS. The binding uses two Service
+annotations from the `ingress_service_annotations` output and keeps
+`externalTrafficPolicy: Local`, so the Azure load balancer probes only nodes
+that run an Envoy Pod and the client address reaches Envoy:
+
+```sh
+annotations="$(terraform -chdir=../../terraform/azure/foundation output -json ingress_service_annotations)"
+ANNOTATIONS="$annotations" yq \
+  '(select(.kind == "EnvoyProxy") | .spec.provider.kubernetes.envoyService.annotations) = env(ANNOTATIONS)' \
+  resources/azure/envoyproxy-azure-lb.yaml | kubectl apply -f -
+```
+
+The `ingress_public_ip.fqdn` output, `<label>.<region>.cloudapp.azure.com`,
+resolves to that address and can serve as the HTTP-01 hostname when no other
+DNS name exists.
+
 Point your public DNS records to the load balancer created for Envoy Gateway.
 The base Gateway starts with HTTP so cert-manager can solve ACME HTTP-01.
 Then adapt

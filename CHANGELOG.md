@@ -32,7 +32,10 @@ tags (`vYYYY.M.PATCH`).
 - Experimental `azure:*` mise tasks for state, cluster plan, apply, destroy
   and kubeconfig generation with the Azure CLI and Microsoft's `kubelogin`,
   both pinned in `mise.toml`.
-- An optional Azure Container Registry in the Azure module. The kubelet
+- An optional Azure Container Registry in the Azure module.
+- The Kubernetes base detects the cluster provider from node provider IDs,
+  accepts `--provider`, skips its metrics-server on AKS and ships the Azure
+  Envoy Gateway binding in `resources/azure/envoyproxy-azure-lb.yaml`. The kubelet
   identity is created by Terraform and receives AcrPull before nodes start.
 - A final remediation report with validation evidence, a read-only production
   compatibility snapshot, a task record and candid remaining limitations.
