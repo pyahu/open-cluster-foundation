@@ -27,6 +27,7 @@ const sections = [
     label: "Reference",
     items: [
       { label: "Components", path: "docs/reference/components.md", about: "every pinned component with its version, generated from `versions.yaml`" },
+      { label: "Azure (experimental)", path: "docs/azure.md", about: "evaluate AKS and understand the limits of this unsupported provider" },
       { label: "Provider contract", path: "docs/provider-contract.md", about: "what a cloud provider module must offer before it counts as implemented" },
       { label: "Design decisions", path: "docs/implementation-decisions.md", about: "the operational reasoning behind the defaults" }
     ]
