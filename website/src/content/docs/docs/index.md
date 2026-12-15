@@ -8,12 +8,7 @@ head:
       content: index, follow
 ---
 
-Open Cluster Foundation creates an OCI OKE foundation and installs a selected set of cluster services. This guide prepares the toolchain and inspects the target. It does not change cloud or Kubernetes resources until you choose an apply command.
-
-<div class="ocf-actions">
-  <a href="#clone-a-tested-release">Start the guide</a>
-  <a href="https://github.com/pyahu/open-cluster-foundation">View on GitHub</a>
-</div>
+Start by previewing the bucket that stores Terraform state. On a new OCI setup you can review this first plan without creating resources. If you already have the bucket and backend configuration, [review the OKE cluster plan](#review-the-terraform-plans).
 
 :::note[Current scope]
 OCI OKE is implemented. Kubernetes 1.36.1 is installed and exercised by the end to end pipeline.
@@ -58,10 +53,17 @@ Fill them with values from your tenancy. Keep credentials, OCIDs and customer na
 
 ## Review the Terraform plans
 
-Run `oci:state:plan` first. `oci:cluster:plan` needs the state bucket and `terraform/oci/foundation/backend.hcl`, which the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md) creates. On a new installation, stop after the first command if you do not want to create anything yet.
+**New installation.** Preview the state bucket first.
 
 ```sh
 mise run oci:state:plan
+```
+
+Stop here if you only want to inspect the proposed resources. Creating the bucket is a separate step in the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md).
+
+**Existing state bucket and backend.** Check that `terraform/oci/foundation/backend.hcl` points to the intended bucket. Then preview the network, node pools and OKE cluster.
+
+```sh
 mise run oci:cluster:plan
 ```
 
