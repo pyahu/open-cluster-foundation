@@ -1,5 +1,7 @@
 # Open Cluster Foundation
 
+<img src="website/public/assets/mark.svg" alt="Pyahu" width="48" height="48" />
+
 [![CI](https://github.com/pyahu/open-cluster-foundation/actions/workflows/ci.yaml/badge.svg)](https://github.com/pyahu/open-cluster-foundation/actions/workflows/ci.yaml)
 [![Release](https://img.shields.io/github/v/release/pyahu/open-cluster-foundation?sort=semver)](https://github.com/pyahu/open-cluster-foundation/releases)
 [![License](https://img.shields.io/github/license/pyahu/open-cluster-foundation)](LICENSE)

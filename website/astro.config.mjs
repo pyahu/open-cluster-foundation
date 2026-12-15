@@ -57,7 +57,7 @@ export default defineConfig({
         alt: "Pyahu OCF",
         replacesTitle: false
       },
-      favicon: "/assets/mark.svg",
+      favicon: "/favicon.svg",
       components: { SiteTitle: "./src/components/SiteTitle.astro" },
       customCss: ["./src/styles/starlight.css"],
       disable404Route: true,
