@@ -89,8 +89,8 @@ export default defineConfig({
             "The rest of Pyahu Community:",
             "",
             "- [Pyahu Community](https://pyahu.io/llms.txt): every project, which one fits which task and how they connect.",
-            "- [Pyahu Initializer](https://guides.pyahu.io/llms.txt): production guides for Spring Boot services and a generator for tested starter projects.",
-            "- [Pyahu Toolchain](https://tools.pyahu.io/llms.txt): the development tools, by profile, managed with mise.",
+            "- [Pyahu Guides](https://guides.pyahu.io/llms.txt): Spring Boot, Next.js, security and Kubernetes practices with examples from Pyahu Start.",
+            "- [Pyahu Tools](https://tools.pyahu.io/llms.txt): the development tools, by profile, managed with mise.",
             "- [Pyahu CLI](https://cli.pyahu.io/llms.txt): the local services a project declares in `pyahu.yaml`."
           ].join("\n"),
           exclude: ["404"],
