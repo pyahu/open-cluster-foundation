@@ -7,13 +7,13 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const canonical = new URL("/", "https://ocf.pyahu.io");
+const canonical = new URL("/", "https://k8s.pyahu.io");
 const image = new URL("/og.png", canonical);
 // The project for search engines: its name, code, license and publisher (schema.org).
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  name: "Open Cluster Foundation",
+  name: "Pyahu K8s",
   description,
   url: canonical.href,
   subjectOf: { "@type": "WebPage", url: new URL("/docs/", canonical).href },
@@ -26,7 +26,7 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline defer src="https://initializer.pyahu.io/signals-v1.js" integrity="sha384-HMDH6Tokm836tiwsXGNZMFwBtzL/sG3DBDGUWy9Wn73QA6LpQY4644Ue7CMMgPKq" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script is:inline defer src="https://guides.pyahu.io/signals-v2.js" integrity="sha384-sxXH1jQcrAB3YmX0tk6DkEnCeDCfbFHY3R2JVPjX7V1ix1GCSjcngoJ6cXbGR5aQ" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <link rel="help" type="text/plain" href="/llms.txt" title="Documentation index for AI tools" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,11 +39,11 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Open Cluster Foundation" />
+    <meta property="og:site_name" content="Pyahu K8s" />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Open Cluster Foundation: a Kubernetes foundation you can inspect first" />
+    <meta property="og:image:alt" content="Pyahu K8s: a Kubernetes foundation you can inspect first" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{title}</title>
@@ -55,7 +55,7 @@ const structuredData = {
         <div class="brand">
           <a href="https://pyahu.io/"><img src="/pyahu-logo.svg" alt="Pyahu" width="96" height="30" /></a>
           <span aria-hidden="true">/</span>
-          <a href="/">ocf</a>
+          <a href="/">k8s</a>
         </div>
         <nav aria-label="Main">
           <a href="https://pyahu.io/docs">Search all docs</a>
@@ -68,8 +68,8 @@ const structuredData = {
     <footer class="wrap" id="community">
       <nav aria-label="Pyahu projects">
         <a href="https://pyahu.io/">Pyahu</a>
-        <a href="https://toolchain.pyahu.io/docs/profiles/">Choose tools</a>
-        <a href="https://initializer.pyahu.io/start-here/">Build a service</a>
+        <a href="https://tools.pyahu.io/docs/profiles/">Choose tools</a>
+        <a href="https://guides.pyahu.io/start-here/">Build a service</a>
         <a href="https://cli.pyahu.io/docs/">Run dependencies</a>
       </nav>
       <nav aria-label="Resources">

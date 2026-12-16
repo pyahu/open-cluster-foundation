@@ -3,4 +3,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-Sitemap: https://ocf.pyahu.io/sitemap-index.xml
+Sitemap: https://k8s.pyahu.io/sitemap-index.xml

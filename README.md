@@ -1,4 +1,4 @@
-# Open Cluster Foundation
+# Pyahu K8s
 
 <img src="website/public/assets/mark.svg" alt="Pyahu" width="48" height="48" />
 
@@ -6,31 +6,19 @@
 [![Release](https://img.shields.io/github/v/release/pyahu/open-cluster-foundation?sort=semver)](https://github.com/pyahu/open-cluster-foundation/releases)
 [![License](https://img.shields.io/github/license/pyahu/open-cluster-foundation)](LICENSE)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-tested-326CE5?logo=kubernetes&logoColor=white)](docs/reference/compatibility.md)
-[![Website](https://img.shields.io/badge/website-docs-2563EB)](https://ocf.pyahu.io)
+[![Website](https://img.shields.io/badge/website-docs-2563EB)](https://k8s.pyahu.io)
 
-Open Cluster Foundation, or OCF, provides readable building blocks for creating
-and operating a Kubernetes foundation. It combines Terraform, Helmfile and a
-small set of `mise` tasks so operators can review every change before applying
-it.
-
-Oracle Cloud Infrastructure (OCI) is the only cloud implemented today, with OKE,
-its managed Kubernetes service. Azure with AKS is experimental: it can be
-evaluated but has no live evidence yet and is not supported. The Kubernetes layer is kept separate from the
-cloud module so more providers can be added without forking the cluster services.
+Review the shared services behind a Kubernetes application. Pyahu K8s ships
+Helmfile profiles for Envoy Gateway, TLS, Argo CD and observability. Inspect
+them locally or check an existing cluster before installing anything.
 
 ## What you get
 
-OCF covers two layers:
-
-- **Cloud foundation:** network, private OKE API, Bastion access, node pools,
-  security rules and remote Terraform state.
-- **Kubernetes foundation:** ingress, TLS, GitOps, metrics, logs, traces,
-  dashboards and alerts. Optional profiles add database, messaging, cache,
-  identity and secrets operators.
-
-It does not install an application platform or hide the underlying tools. The
-Terraform plans, Helm values and Kubernetes resources remain available for
-review and adaptation.
+- **Traffic:** Envoy Gateway and cert-manager for routing and certificates.
+- **Delivery:** Argo CD for GitOps.
+- **Observability:** Prometheus, Grafana, Loki, Tempo and Alloy.
+- **Optional services:** operators for databases, messaging, identity and secrets.
+- **Optional provisioning:** Terraform modules for OCI networking and OKE.
 
 | Current support | Status |
 | --- | --- |
@@ -45,20 +33,10 @@ for the exact evidence behind these statements.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-  A["OCI account"] --> B["Terraform foundation"]
-  B --> C["OKE cluster"]
-  C --> D["Helmfile profiles"]
-  D --> E["Edge and TLS"]
-  D --> F["GitOps"]
-  D --> G["Metrics, logs and traces"]
-  D --> H["Optional data services"]
-```
-
-Terraform owns cloud resources. Helmfile owns the selected cluster services.
-Example custom resources show how to add workloads such as PostgreSQL, Kafka
-and RabbitMQ without making them mandatory for every cluster.
+Helmfile selects shared services for a profile. Your team owns application routes,
+workloads and recovery policies. Keep existing provider-managed components under
+their current owner. See the [architecture](https://k8s.pyahu.io/docs/architecture/)
+to check each boundary.
 
 ## Start safely
 
@@ -70,21 +48,17 @@ git clone --branch v2026.9.0 --depth 1 \
 cd open-cluster-foundation
 mise trust
 mise install
-mise run doctor
 ```
 
-The normal workflow is short:
+Preview the starter charts without credentials or a cluster.
 
-1. Bootstrap remote Terraform state.
-2. Review the OCI foundation plan.
-3. Apply the reviewed plan.
-4. Generate a dedicated kubeconfig.
-5. Check and render the Kubernetes base.
-6. Apply the selected profile.
+```sh
+mise exec -- helmfile -f kubernetes/production-base/helmfile.yaml.gotmpl -e starter template > starter.yaml
+```
 
-Follow the [getting started guide](docs/README.md) for the commands and the
-files you need to provide. Do not run an apply task until the target account,
-Terraform plan and Kubernetes context are correct.
+Use the [getting started guide](https://k8s.pyahu.io/docs/) to review the output,
+check an existing cluster and render the complete profile. Do not apply the
+chart preview directly. For a new cluster, see [optional provisioning](docs/README.md#create-a-new-oci-cluster).
 
 ## Command surface
 
@@ -110,7 +84,7 @@ The tasks are grouped by intent:
 | Run project checks | `ci:docs`, `ci:site`, `ci:scripts`, `ci:terraform`, `ci:kubernetes`, `ci:supply-chain`, `ci:e2e` |
 
 Apply tasks require `--yes` or interactive confirmation. The Kubernetes
-preflight also checks whether the current cluster is fresh, managed by OCF or a
+preflight also checks whether the current cluster is fresh, managed by Pyahu K8s or a
 legacy installation that needs a compatible upgrade path.
 
 Read the [CLI guide](docs/cli.md) for flags, profiles and examples.
@@ -151,7 +125,9 @@ Component versions and compatibility tables are generated from the same
 machine readable sources used by the installer. Run `mise run docs:generate`
 after changing those sources.
 
-## What OCF does not claim
+<a id="what-ocf-does-not-claim"></a>
+
+## What Pyahu K8s does not claim
 
 - It is not multi cloud yet. Only OCI has an implemented Terraform module;
   the Azure module is experimental.
@@ -162,7 +138,7 @@ after changing those sources.
 - The standalone Terraform Registry module is not published. Pin a project
   release through the Git source until the provider contract says otherwise.
 
-These limits are intentional and visible so teams can decide whether OCF fits
+These limits are intentional and visible so teams can decide whether Pyahu K8s fits
 their environment.
 
 ## Contributing
@@ -171,5 +147,5 @@ Contributions should keep the command surface small, preserve safe defaults and
 include evidence appropriate to the change. Read [CONTRIBUTING.md](CONTRIBUTING.md)
 before opening a pull request.
 
-Open Cluster Foundation is maintained by [Pyahu](https://github.com/pyahu) and
+Pyahu K8s is maintained by [Pyahu](https://github.com/pyahu) and
 released under the [MIT License](LICENSE).

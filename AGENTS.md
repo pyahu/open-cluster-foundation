@@ -1,6 +1,6 @@
 # Working in this repository
 
-Open Cluster Foundation (OCF) provides readable building blocks for creating and operating a Kubernetes
+Pyahu K8s provides readable building blocks for creating and operating a Kubernetes
 foundation: Terraform for the cloud (OCI with OKE is the only provider implemented), Helmfile for the cluster
 services and `mise` tasks as the command surface, so operators can review every change before applying it.
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
@@ -15,7 +15,7 @@ services and `mise` tasks as the command surface, so operators can review every 
 | `scripts/`, `scripts/lib/` | The scripts behind every `mise` task |
 | `test/unit/`, `test/e2e/` | Shell unit tests; the resources of the end to end suite on kind |
 | `docs/` | Operator documentation; `docs/reference/` is generated |
-| `website/` | https://ocf.pyahu.io: Astro landing page (`src/pages/index.astro`) and Starlight docs (`src/content/docs/docs/*.md`) |
+| `website/` | https://k8s.pyahu.io: Astro landing page (`src/pages/index.astro`) and Starlight docs (`src/content/docs/docs/*.md`) |
 
 ## Generated files: never edit by hand
 

@@ -1,6 +1,6 @@
 # CLI and toolchain
 
-OCF uses `mise` as a small command layer over Terraform, OCI CLI, Helmfile and
+Pyahu K8s uses `mise` as a small command layer over Terraform, OCI CLI, Helmfile and
 kubectl. This keeps tool versions and common workflows in one place without
 hiding the commands they run.
 
@@ -81,7 +81,7 @@ the unrelated OIDC plugin with the same command name does not work with AKS.
 The base detects the cloud from the node provider IDs of the current context
 and logs it: `azure`, `oci` or `generic`. Pass `--provider` to state it
 explicitly; a value that contradicts the nodes stops the run. `render` has no
-cluster and uses `generic` unless `--provider` is set. On `azure`, OCF does not
+cluster and uses `generic` unless `--provider` is set. On `azure`, Pyahu K8s does not
 install metrics-server because AKS manages its own.
 
 | Task | Purpose |

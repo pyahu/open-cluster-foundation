@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Reach a reviewed Open Cluster Foundation plan without changing cloud or Kubernetes resources.
+description: Preview Helm charts locally and check an existing Kubernetes cluster before installation.
 head:
   - tag: meta
     attrs:
@@ -8,15 +8,15 @@ head:
       content: index, follow
 ---
 
-Start by previewing the bucket that stores Terraform state. On a new OCI setup you can review this first plan without creating resources. If you already have the bucket and backend configuration, [review the OKE cluster plan](#review-the-terraform-plans).
+Preview the starter profile without a cluster. If you have one already, [check your target](#inspect-the-kubernetes-target). To create a new OKE cluster, [review the Terraform plans](#review-the-terraform-plans).
 
-:::note[Current scope]
-OCI OKE is implemented. Kubernetes 1.36.1 is installed and exercised by the end to end pipeline.
+:::note[What we test]
+CI exercises the Kubernetes base on Kind with Kubernetes 1.36.1. On a managed cluster, check which controllers the provider already owns.
 :::
 
 ## Before you begin
 
-You need an OCI tenancy, permission to create the documented resources and a workstation with `git` and [mise](https://mise.jdx.dev/). Use a separate OCI profile and kubeconfig for OCF work.
+Install Git and [mise](https://mise.jdx.dev/). Chart downloads need network access. The preview needs no cloud credentials or kubeconfig.
 
 ## Clone a tested release
 
@@ -33,10 +33,46 @@ cd open-cluster-foundation
 ```sh
 mise trust
 mise install
-mise run doctor
 ```
 
-The repository pins Terraform, kubectl, Helm, Helmfile, OCI CLI and the validation tools used in CI.
+## Preview the charts
+
+From the repository root, render the Helm releases to a local file. Keep generated manifests out of source control.
+
+```sh
+mise exec -- helmfile -f kubernetes/production-base/helmfile.yaml.gotmpl -e starter template > starter.yaml
+grep '^kind:' starter.yaml | sort | uniq -c
+```
+
+Look for the controllers and Services for Envoy Gateway, cert-manager, Argo CD and monitoring. Compare the [profiles](/docs/cli/#profiles) if you also need data operators. This preview covers Helm charts only. The installer also manages namespaces, the Gateway, policies and monitoring resources. Do not apply the preview file.
+
+## Inspect the Kubernetes target
+
+Use a dedicated kubeconfig. Select the intended context, then check it from the repository root.
+
+```sh
+kubectl config current-context
+mise run k8s:base:check
+```
+
+Stop if the context is wrong. The check expects a default StorageClass and cluster administrator permissions. Review the detected installation mode and profile. Check the existing ingress, certificates, monitoring and GitOps controllers for overlapping ownership. Confirm that your CNI enforces NetworkPolicy and that your environment supports the gateway Service type.
+
+For the full local render on this release, check that `helm plugin list` reports `diff` version `3.15.10`. Helm Diff is a separate plugin. The [component pins](https://github.com/pyahu/open-cluster-foundation/blob/v2026.9.0/kubernetes/production-base/versions.yaml) include its commit and archive checksums. If your plugin version differs, use a separate `HELM_PLUGINS` directory for this project.
+
+```sh
+mise run k8s:base:render -- --environment starter
+```
+
+The command prints the manifest path. Review it alongside the [installation procedure](https://github.com/pyahu/open-cluster-foundation/blob/v2026.9.0/kubernetes/production-base/README.md). For an existing installation, keep its recorded profile and follow the [upgrade procedure](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/lifecycle.md#upgrade).
+
+## Choose the next path
+
+- [Review service ownership](/docs/architecture/) before changing a cluster.
+- [Find a task](/docs/cli/) for checks, rendering and operations.
+
+## Optional OCI provisioning
+
+Only this path needs an OCI tenancy, a dedicated profile and permissions to create the requested resources.
 
 ## Prepare local input
 
@@ -68,24 +104,3 @@ mise run oci:cluster:plan
 ```
 
 Follow the [OCI guides](https://github.com/pyahu/open-cluster-foundation/tree/main/terraform/oci) when you are ready to apply either layer.
-
-## Inspect the Kubernetes target
-
-After OKE exists and a dedicated kubeconfig has been generated:
-
-```sh
-mise run k8s:base:check
-mise run k8s:base:render -- --environment starter
-```
-
-The preflight prints the current context, detected installation mode and selected profile. Read the output before applying the base.
-
-:::caution[Apply changes real infrastructure]
-Verify the OCI profile, Terraform plan, kubeconfig and Kubernetes context before every apply. The `--yes` flag removes the prompt. It does not remove the need to review the target.
-:::
-
-## Choose the next path
-
-- Read [CLI and toolchain](/docs/cli/) to understand tasks, flags and apply boundaries.
-- Read [Architecture](/docs/architecture/) to see what Terraform, Helmfile and application teams own.
-- Read the [lifecycle guide](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/lifecycle.md) before planning upgrades, recovery or removal.

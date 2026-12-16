@@ -1,7 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 
 const index =
-  "> Every page of Open Cluster Foundation: https://ocf.pyahu.io/llms.txt. " +
+  "> Every page of Pyahu K8s: https://k8s.pyahu.io/llms.txt. " +
   "Every Pyahu Community project: https://pyahu.io/llms.txt.\n\n";
 
 export const hasMarkdownCopy = (entry: CollectionEntry<"docs">): boolean =>

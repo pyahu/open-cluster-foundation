@@ -1,19 +1,19 @@
 # Installation and Upgrade Compatibility
 
-Open Cluster Foundation classifies every target before an apply. The
+Pyahu K8s classifies every target before an apply. The
 classification makes first installation and upgrade behavior explicit without
 silently changing an existing cluster's profile.
 
 | Detected state | Meaning | Automatic mode |
 | --- | --- | --- |
-| `fresh` | No OCF state or known base workload exists. | Fresh installation |
-| `legacy` | Known OCF workloads exist but no state ConfigMap exists. | Compatible upgrade and adoption |
-| `managed` | The OCF state ConfigMap exists with a supported schema. | Managed upgrade |
+| `fresh` | No Pyahu K8s state or known base workload exists. | Fresh installation |
+| `legacy` | Known Pyahu K8s workloads exist but no state ConfigMap exists. | Compatible upgrade and adoption |
+| `managed` | The Pyahu K8s state ConfigMap exists with a supported schema. | Managed upgrade |
 | `partial` | An apply checkpoint exists because an operation has not completed. | Resume the recorded operation exactly |
 
 `--mode auto` is the default and selects the operation from the detected state.
 Use `--mode fresh` or `--mode upgrade` in automation when a mismatch must stop
-the deployment. A fresh operation refuses a cluster with known OCF workloads,
+the deployment. A fresh operation refuses a cluster with known Pyahu K8s workloads,
 and an upgrade refuses an empty cluster.
 
 When no environment is specified, a fresh cluster selects `starter`, a legacy
@@ -22,7 +22,7 @@ the environment recorded by its last successful apply. This keeps stateful
 application services out of new installations while preserving existing Kafka,
 Kafka Connect and Valkey installations during upgrades.
 
-Immediately before changing components, OCF writes
+Immediately before changing components, Pyahu K8s writes
 `platform-system/open-cluster-foundation-operation` with the selected
 environment, mode and migration controls. If the process fails or is
 interrupted, the next `check` or `apply` detects that checkpoint and reuses the
@@ -31,12 +31,12 @@ until the idempotent apply completes. This prevents an interrupted fresh
 installation from being mistaken for a legacy installation with a broader
 default profile.
 
-After every successful apply, OCF writes
+After every successful apply, Pyahu K8s writes
 `platform-system/open-cluster-foundation-installation`. The ConfigMap records
 the state schema, environment, resolved operation, installation origin, source
 revision, component-version digest, enabled profiles, NetworkPolicy state,
 observability scope, identity access mode, cache access mode and completion
-time. OCF then removes the operation checkpoint. A failed or interrupted apply
+time. Pyahu K8s then removes the operation checkpoint. A failed or interrupted apply
 does not replace the last successful state; its operation checkpoint remains
 as the safe resume contract.
 
@@ -63,7 +63,7 @@ The compatibility rules are:
 ## Gateway route attachment migration
 
 Fresh installations allow HTTPRoutes to attach to the public Gateway only from
-namespaces labeled `open-cluster-foundation.io/gateway-access=public`. OCF
+namespaces labeled `open-cluster-foundation.io/gateway-access=public`. Pyahu K8s
 labels the platform, Argo CD, monitoring and identity namespaces because those
 profiles can expose public routes.
 
@@ -105,7 +105,7 @@ have `Accepted=True` and test each public hostname. To roll back, restore
 
 ## NetworkPolicy migration
 
-Fresh installations enforce the OCF NetworkPolicy chart after every selected
+Fresh installations enforce the Pyahu K8s NetworkPolicy chart after every selected
 component is ready. The installation state records
 `network-policies=enforced`, so later automatic upgrades continue reconciling
 the same policies.
@@ -144,10 +144,10 @@ explicit migration option:
 mise run k8s:base:apply -- --mode upgrade --network-policies enforce --yes
 ```
 
-The policy contract allows communication among OCF-managed namespaces, DNS on
+The policy contract allows communication among Pyahu K8s-managed namespaces, DNS on
 TCP/UDP 53, outbound HTTP/HTTPS, Kubernetes admission webhooks, public Envoy
 listeners, the Kubernetes API on TCP 443/6443 and labeled access to platform
-services. Other ingress and egress is denied in OCF-managed namespaces.
+services. Other ingress and egress is denied in Pyahu K8s-managed namespaces.
 
 If a missed dependency causes an outage, remove only the policy release and
 restore service before changing the allowlist:
@@ -167,7 +167,7 @@ namespaces labeled `open-cluster-foundation.io/observability-access=true`.
 Probes additionally require `open-cluster-foundation.io/probe=trusted` and
 ScrapeConfigs require `open-cluster-foundation.io/scrape-config=trusted`.
 Grafana watches dashboard ConfigMaps only in `monitoring` with namespaced RBAC;
-the Strimzi dashboards are created there. Alloy reads logs from OCF-managed
+the Strimzi dashboards are created there. Alloy reads logs from Pyahu K8s-managed
 namespaces and from explicitly trusted application Pods.
 
 Legacy installations and managed installations without an observability scope

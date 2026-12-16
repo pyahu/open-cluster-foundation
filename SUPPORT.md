@@ -1,6 +1,6 @@
 # Support
 
-Open Cluster Foundation is a community project and does not include a support
+Pyahu K8s is a community project and does not include a support
 SLA. Maintainers and contributors help on a best-effort basis.
 
 Use [GitHub Discussions](https://github.com/pyahu/open-cluster-foundation/discussions)
@@ -10,7 +10,7 @@ new topic.
 
 Use [GitHub Issues](https://github.com/pyahu/open-cluster-foundation/issues) for
 reproducible defects and scoped feature requests. Choose the matching issue form
-and include the OCF release, cloud provider, Kubernetes version, selected
+and include the Pyahu K8s release, cloud provider, Kubernetes version, selected
 environment, failed command and sanitized error output. Never include
 credentials, private keys, tokens, real customer identifiers or unrestricted
 kubeconfigs.

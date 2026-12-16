@@ -110,7 +110,7 @@ formatted for the OCI managed Cluster Autoscaler add-on `nodes` argument. The
 `cluster_autoscaler_node_groups` output exposes the same contract as structured
 data.
 
-OCF does not install the add-on or create tenancy IAM policy implicitly. Before
+Pyahu K8s does not install the add-on or create tenancy IAM policy implicitly. Before
 enabling it, grant the `kube-system/cluster-autoscaler` workload identity
 permission to manage the selected node pools and their instances. Keep at
 least one general-purpose node pool outside the autoscaling set for critical

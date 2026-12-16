@@ -1,6 +1,6 @@
 # Terraform provider contract
 
-Open Cluster Foundation currently implements one cloud foundation: OCI OKE.
+Pyahu K8s currently implements one cloud foundation: OCI OKE.
 Azure AKS is experimental: its module passes the static contract checks but
 has no integration evidence. The Kubernetes production base can run on
 conformant Kubernetes clusters, but that portability does not make the

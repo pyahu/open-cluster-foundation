@@ -8,6 +8,9 @@ tags (`vYYYY.M.PATCH`).
 
 ### Changed
 
+- Open Cluster Foundation is now Pyahu K8s. Start with a local preview or an existing
+  cluster. OCI provisioning is optional. Installed resource names and task names stay the same.
+
 - Provider contract 1.1.0 adds the `experimental` support level and an
   optional `container_registry` output field. It also writes down the common shape
   of `subnet_ids`, `capabilities` and `kubeconfig`. CI generates a conformance

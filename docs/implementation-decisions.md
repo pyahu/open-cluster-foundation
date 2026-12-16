@@ -84,7 +84,7 @@ Kubernetes API after nodes join.
 ## Azure ownership boundaries
 
 The Azure provider is experimental. Its AKS module uses Azure CNI Overlay with
-Cilium because the OCF base depends on enforced NetworkPolicy and overlay pod
+Cilium because the Pyahu K8s base depends on enforced NetworkPolicy and overlay pod
 addresses do not consume the virtual network. The kind E2E suite enforces the
 same policies with Calico, so Cilium semantics are confirmed only by a live
 installation.
@@ -113,7 +113,7 @@ gateways. Any other unrestricted rule still fails the scan.
 The Kubernetes base learns the cloud from `spec.providerID` on the nodes
 instead of from a flag the operator could forget. Only differences that would
 break an installation depend on it: AKS always runs a managed metrics-server
-in `kube-system`, so the `azure` provider skips the OCF release that would
+in `kube-system`, so the `azure` provider skips the Pyahu K8s release that would
 collide with it. The load balancer binding stays an explicit, reviewed step
 per cloud, in `resources/oci/` and `resources/azure/`, because it needs
 Terraform outputs and changes the public address.
@@ -239,7 +239,7 @@ The following configuration is adapted under Apache License 2.0 terms:
 
 - Kafka JMX exporter rules, Kafka PodMonitors and Kafka PrometheusRules from
   [Strimzi Kafka Operator](https://github.com/strimzi/strimzi-kafka-operator),
-  version 1.0.1 examples. OCF extends Pod-name expressions for KafkaNodePools
+  version 1.0.1 examples. Pyahu K8s extends Pod-name expressions for KafkaNodePools
   and omits `NoMessageForTooLong`, which is permanently noisy on low-traffic
   Kafka Connect internal topics.
   The rules use the kube-prometheus-stack severities `warning` and `critical`
@@ -250,10 +250,10 @@ The following configuration is adapted under Apache License 2.0 terms:
   busy node while the broker is healthy.
 - CloudNativePG PrometheusRules from
   [CloudNativePG](https://github.com/cloudnative-pg/cloudnative-pg), version
-  1.29.1 samples, with OCF metadata.
+  1.29.1 samples, with Pyahu K8s metadata.
 
 The cert-manager alerts are curated from the
 [cert-manager mixin](https://monitoring.mixins.dev/cert-manager/). The Tempo,
-edge and platform rules and dashboards are authored for OCF. Community Grafana
+edge and platform rules and dashboards are authored for Pyahu K8s. Community Grafana
 dashboards are fetched by pinned dashboard ID and revision listed in the
 Grafana values.

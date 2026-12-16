@@ -60,7 +60,7 @@ The starter environment enables:
 ### Log parsing is opt-in per pod
 
 In the trusted observability scope, Alloy collects every container log from
-OCF-managed namespaces. An application Pod is collected only when its namespace
+Pyahu K8s-managed namespaces. An application Pod is collected only when its namespace
 has `open-cluster-foundation.io/observability-access=true` and its Pod template
 has `open-cluster-foundation.io/telemetry-client=trusted`. Annotate a collected
 Pod to have its output parsed:
@@ -116,7 +116,7 @@ change gate are documented in
 [`docs/compatibility.md`](../../docs/compatibility.md).
 
 Fresh installations also enforce default-deny ingress and egress across every
-OCF-managed namespace after the components become ready. Existing clusters
+Pyahu K8s-managed namespace after the components become ready. Existing clusters
 preserve their current network behavior until an operator follows the staged
 [NetworkPolicy migration](../../docs/compatibility.md#networkpolicy-migration)
 and passes `--network-policies enforce`. Application namespaces opt into the
@@ -562,7 +562,7 @@ helmfile -e all-components apply --selector profile=identity
 
 Infisical is disabled by default. It uses a CloudNativePG database and the
 base Valkey service instead of the chart's hidden single-node Postgres and
-Redis subcharts. OCF runs two application replicas with resource bounds,
+Redis subcharts. Pyahu K8s runs two application replicas with resource bounds,
 anti-affinity, restricted containers, no service-account token and a
 disruption budget.
 

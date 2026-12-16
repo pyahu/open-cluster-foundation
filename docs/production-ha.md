@@ -1,6 +1,6 @@
 # Production HA profile
 
-`production-ha` is the failure-tolerant OCF profile. It is opt-in and does not
+`production-ha` is the failure-tolerant Pyahu K8s profile. It is opt-in and does not
 change `starter`, `production`, `production-data`, `default`, `all-components`
 or `ci`. Existing installations therefore keep their current topology until an
 operator explicitly changes the managed environment.

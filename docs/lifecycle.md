@@ -1,17 +1,17 @@
 # Upgrade, rollback, uninstall and recovery
 
-Open Cluster Foundation reconciles infrastructure and platform components; it
+Pyahu K8s reconciles infrastructure and platform components; it
 does not own application data or replace a disaster-recovery plan. Use a
 dedicated kubeconfig containing only the target cluster for every mutable
 operation. Record the repository revision, Terraform plan, selected Helmfile
-environment and OCF installation state with the change ticket.
+environment and Pyahu K8s installation state with the change ticket.
 
 Never test these procedures first on production. Rehearse them against a
 representative non-production cluster and restore real backups on a schedule.
 
 ## Evidence before a change
 
-Set a dedicated kubeconfig and verify the target before running OCF:
+Set a dedicated kubeconfig and verify the target before running Pyahu K8s:
 
 ```sh
 export KUBECONFIG=/absolute/path/to/target.kubeconfig
@@ -34,7 +34,7 @@ Before infrastructure changes, archive the current Terraform state outside the
 state bucket and confirm OCI Object Storage versioning is enabled. Before
 Kubernetes changes, preserve private values, the list of releases and exported
 application manifests. Back up every stateful service with its own supported
-mechanism and prove at least one recent restore. The OCF ConfigMaps and Helm
+mechanism and prove at least one recent restore. The Pyahu K8s ConfigMaps and Helm
 release history are metadata, not data backups.
 
 ## Upgrade
@@ -123,7 +123,7 @@ For a compatible rollback:
 4. Review the reverse Helm diff.
 5. Apply in upgrade mode with the environment already recorded in the cluster.
 Do not use `helm rollback` independently for a release managed by Helmfile;
-that creates drift which the next OCF apply will overwrite.
+that creates drift which the next Pyahu K8s apply will overwrite.
 
 Migration-specific rollback commands live in
 [installation compatibility](compatibility.md). Restore application data from
@@ -152,7 +152,7 @@ the entire cluster and network.
 
 Use this order in a maintenance window:
 
-1. Disable GitOps reconciliation and new writes, then inventory OCF Helm
+1. Disable GitOps reconciliation and new writes, then inventory Pyahu K8s Helm
    releases, custom resources, persistent volumes, load balancers and OCI
    resources.
 2. Produce and restore-test final backups. Record PVC reclaim policies and the
@@ -163,8 +163,8 @@ Use this order in a maintenance window:
 4. Destroy only the reviewed Helmfile environment from the same release and
    private values used to install it. Manually review cluster-scoped CRDs and
    installer-applied manifests; Helmfile does not own all of them.
-5. Delete OCF namespaces only after they are empty and every retained object is
-   accounted for. Remove the OCF state ConfigMaps last.
+5. Delete Pyahu K8s namespaces only after they are empty and every retained object is
+   accounted for. Remove the Pyahu K8s state ConfigMaps last.
 6. Run and approve a Terraform destroy plan only when the OKE cluster, network
    and their remaining cloud resources are intended to be permanently removed.
    Keep the remote state bucket and independent backups until retention policy
@@ -194,13 +194,13 @@ the uninstall.
 Recovery order is dependency-driven: OCI network and OKE, cluster access,
 operators, object-store credentials, stateful data, then stateless workloads
 and routes. Generate a fresh kubeconfig from Terraform output rather than
-restoring an expired local token. Reapply the same OCF release and environment
+restoring an expired local token. Reapply the same Pyahu K8s release and environment
 that produced the backup before restoring application data.
 
 For CloudNativePG, use the physical backup/PITR resources and the independent
 [logical dump procedure](../kubernetes/production-base/resources/cnpg/logical-dump-restore.md).
 Kafka, RabbitMQ, Valkey, ZITADEL, Infisical, Grafana and observability object
-stores require product-specific backups and tested recovery objectives; OCF
+stores require product-specific backups and tested recovery objectives; Pyahu K8s
 does not create a universal backup for them.
 
 Complete recovery only after data integrity checks, external DNS and TLS

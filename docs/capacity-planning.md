@@ -10,7 +10,7 @@ retention.
 The rendered profile reserves approximately the following before application
 workloads and provider system Pods:
 
-| Resource | OCF reservation |
+| Resource | Pyahu K8s reservation |
 | --- | ---: |
 | CPU requests | 8.5 vCPU |
 | Memory requests | 25 GiB |
@@ -28,7 +28,7 @@ Infisical.
 
 Start with three general workers of 8 vCPU and 24 GiB each. After reserving 20%
 for the operating system, Kubernetes and rollout surge, that shape leaves about
-10.7 vCPU and 32.6 GiB for applications beyond the OCF base. Add dedicated,
+10.7 vCPU and 32.6 GiB for applications beyond the Pyahu K8s base. Add dedicated,
 tainted node pools for databases or high-throughput messaging instead of
 consuming that margin.
 

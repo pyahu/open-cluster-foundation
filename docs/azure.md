@@ -1,6 +1,6 @@
 # Azure provider
 
-Status: **experimental**. Azure is not a supported OCF provider. The AKS module
+Status: **experimental**. Azure is not a supported Pyahu K8s provider. The AKS module
 passes formatting, validation, linting, standalone packaging, the generated
 provider contract conformance test and its own mock tests, but it has not been
 applied to a real subscription yet. Mock tests prove the Terraform logic and
@@ -20,7 +20,7 @@ production.
   from allowlisted addresses.
 - [`terraform/azure/foundation`](../terraform/azure/foundation/README.md):
   the entrypoint that creates the cluster resource group and calls the module.
-- Kubernetes base support: provider detection from node IDs, no OCF
+- Kubernetes base support: provider detection from node IDs, no Pyahu K8s
   metrics-server on AKS and the Envoy Gateway binding in
   [`resources/azure/envoyproxy-azure-lb.yaml`](../kubernetes/production-base/resources/azure/envoyproxy-azure-lb.yaml).
 - `mise run azure:*` tasks for state, cluster plan, apply, destroy and a
@@ -79,7 +79,7 @@ memory in proportion to `max_pods`, so the example lowers it to 40.
 
 ## What works without object storage
 
-Azure Blob Storage does not speak the S3 API. The OCF durable observability
+Azure Blob Storage does not speak the S3 API. The Pyahu K8s durable observability
 and backup paths are written for S3.
 
 | Component | Status on Azure |

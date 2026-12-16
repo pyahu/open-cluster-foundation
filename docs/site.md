@@ -1,6 +1,6 @@
 # Website deployment
 
-The OCF website is deployed through Cloudflare Workers Builds with static
+The Pyahu K8s website is deployed through Cloudflare Workers Builds with static
 assets. This is the same hosting model used by the Pyahu toolchain. The
 source lives in `website`, Astro builds the landing page, Starlight builds the
 documentation and `wrangler.toml` is the source of truth for the Worker.
@@ -65,7 +65,7 @@ The task runs the site checks and requires a clean `main` that matches
 
 ## Public URL
 
-The canonical origin is `https://ocf.pyahu.io`, declared as the Worker's custom
+The canonical origin is `https://k8s.pyahu.io`, declared as the Worker's custom
 domain in `wrangler.toml`. Astro generates the sitemap with that origin. The
 `workers.dev` address keeps serving the same site, so older links still work.
 To change the address, update the route in `wrangler.toml`, `site` in

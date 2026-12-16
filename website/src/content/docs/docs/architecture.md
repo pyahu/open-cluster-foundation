@@ -1,9 +1,9 @@
 ---
 title: Architecture
-description: Understand Open Cluster Foundation ownership and installation layers.
+description: Understand Pyahu K8s ownership and installation layers.
 ---
 
-OCF separates cloud resources, shared cluster services and application resources. Each layer has a different owner and change cycle.
+Pyahu K8s separates cloud resources, shared cluster services and application resources. Each layer has a different owner and change cycle.
 
 <div class="ocf-layers">
   <div class="ocf-layer"><strong>Applications</strong><p>Your manifests, namespaces, databases, topics, queues and routes.</p></div>
@@ -12,17 +12,29 @@ OCF separates cloud resources, shared cluster services and application resources
   <div class="ocf-layer"><strong>Provider</strong><p>OCI today. Additional clouds must implement the same provider contract.</p></div>
 </div>
 
-## Cloud ownership
-
-Terraform owns the resources declared by the OCI foundation. A small number of security list fields are intentionally shared with the OCI cloud controller because Kubernetes Services need to manage NodePort paths. These lifecycle boundaries are documented and tested.
-
 ## Cluster service ownership
 
 Helmfile selects releases by profile. The installer applies custom resource definitions (CRDs) and controllers before the resources that depend on them and limits installation concurrency. It writes an operation checkpoint before installing and, after a successful apply, records the installation state and removes the checkpoint.
 
+### Traffic and TLS
+
+Start with the [Gateway manifest](https://github.com/pyahu/open-cluster-foundation/blob/main/kubernetes/production-base/manifests/gateway.yaml). Check the listener names, route attachment policy and certificate references before attaching an application route. A certificate issuer needs credentials for your domain.
+
+### Delivery
+
+Helmfile installs Argo CD. Choose which repositories and namespaces each Argo CD project can manage. Keep a single owner for each release to avoid one reconciler undoing another's changes.
+
+### Observability
+
+Prometheus stores metrics. Grafana Alloy ships logs to Loki. Tempo accepts traces over OTLP. Grafana queries the three backends. Check [the values for each component](https://github.com/pyahu/open-cluster-foundation/tree/main/kubernetes/production-base/values) before choosing retention and storage. The starter profile is for evaluation. Review [durable storage and high availability](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/production-ha.md) before relying on telemetry during a failure.
+
 ## Application ownership
 
-OCF supplies examples for PostgreSQL, Kafka, RabbitMQ, probes and network access. Teams copy and adapt those resources. OCF does not choose application capacity, retention or recovery objectives.
+Pyahu K8s supplies examples for PostgreSQL, Kafka, RabbitMQ, probes and network access. Teams copy and adapt those resources. Pyahu K8s does not choose application capacity, retention or recovery objectives.
+
+## Cloud ownership
+
+Terraform owns the resources declared by the OCI foundation. A small number of security list fields are intentionally shared with the OCI cloud controller because Kubernetes Services need to manage NodePort paths. These lifecycle boundaries are documented and tested.
 
 ## Why the split matters
 

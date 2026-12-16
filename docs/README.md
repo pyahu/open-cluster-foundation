@@ -1,26 +1,28 @@
-# Open Cluster Foundation documentation
+# Pyahu K8s documentation
 
 This documentation is organized around the work an operator needs to do. Start
 with one path and follow the linked guide when a decision needs more detail.
 
 ## Choose a path
 
+### Install services on an existing cluster
+
+Start with the [Kubernetes production base](../kubernetes/production-base/README.md).
+The preflight detects whether the target is fresh, already managed by Pyahu K8s or a
+legacy installation. Review the reported mode before applying anything.
+
 ### Create a new OCI cluster
 
-Use the OCI foundation when you need OCF to create the network, OKE cluster,
+Use the OCI foundation when you need Pyahu K8s to create the network, OKE cluster,
 node pools and access path.
 
 1. [Bootstrap remote state](../terraform/oci/bootstrap-state/README.md).
 2. [Create the OCI foundation](../terraform/oci/foundation/README.md).
 3. [Install the Kubernetes base](../kubernetes/production-base/README.md).
 
-### Install services on an existing cluster
+<a id="upgrade-an-ocf-installation"></a>
 
-Start with the [Kubernetes production base](../kubernetes/production-base/README.md).
-The preflight detects whether the target is fresh, already managed by OCF or a
-legacy installation. Review the reported mode before applying anything.
-
-### Upgrade an OCF installation
+### Upgrade a Pyahu K8s installation
 
 Read [compatibility and migrations](compatibility.md), then follow the
 [lifecycle upgrade procedure](lifecycle.md#upgrade). Existing installations
@@ -106,7 +108,7 @@ an installation. The apply command is a separate explicit step.
 
 ## The safety model
 
-OCF tries to make risky choices visible:
+Pyahu K8s tries to make risky choices visible:
 
 - Terraform plans are separate from apply tasks.
 - Apply tasks require confirmation or `--yes`.

@@ -1,9 +1,9 @@
 ---
 title: CLI and toolchain
-description: Understand the Open Cluster Foundation mise tasks and their safety boundaries.
+description: Understand the Pyahu K8s mise tasks and their safety boundaries.
 ---
 
-OCF uses `mise` to pin tool versions and name common workflows. Terraform, Helmfile and kubectl remain visible underneath.
+Pyahu K8s uses `mise` to pin tool versions and name common workflows. Terraform, Helmfile and kubectl remain visible underneath.
 
 ```sh
 mise tasks
@@ -14,22 +14,6 @@ mise tasks
 | Command | Purpose |
 | --- | --- |
 | `mise run doctor` | Check required tools and report optional helpers. |
-
-## OCI state
-
-| Command | Purpose |
-| --- | --- |
-| `mise run oci:state:plan` | Validate and plan the remote state bucket. |
-| `mise run oci:state:apply -- --yes` | Apply the bucket and write the foundation backend. |
-| `mise run oci:state:backend` | Recreate the backend file from Terraform output. |
-
-## OKE foundation
-
-| Command | Purpose |
-| --- | --- |
-| `mise run oci:cluster:plan` | Validate and plan the OKE foundation. |
-| `mise run oci:cluster:apply -- --yes` | Generate and apply a new foundation plan. |
-| `mise run oci:kubeconfig` | Generate a dedicated kubeconfig from Terraform output. |
 
 ## Kubernetes base
 
@@ -48,7 +32,23 @@ mise run k8s:base:render -- --environment production
 mise run k8s:base:apply -- --environment production --mode fresh --yes
 ```
 
-Available environments are `starter`, `production`, `production-ha`, `production-data`, `default` and `all-components`. The `default` environment remains for older OCF installations.
+Available environments are `starter`, `production`, `production-ha`, `production-data`, `default` and `all-components`. The `default` environment remains for older Pyahu K8s installations.
+
+## OCI state
+
+| Command | Purpose |
+| --- | --- |
+| `mise run oci:state:plan` | Validate and plan the remote state bucket. |
+| `mise run oci:state:apply -- --yes` | Apply the bucket and write the foundation backend. |
+| `mise run oci:state:backend` | Recreate the backend file from Terraform output. |
+
+## OKE foundation
+
+| Command | Purpose |
+| --- | --- |
+| `mise run oci:cluster:plan` | Validate and plan the OKE foundation. |
+| `mise run oci:cluster:apply -- --yes` | Generate and apply a new foundation plan. |
+| `mise run oci:kubeconfig` | Generate a dedicated kubeconfig from Terraform output. |
 
 ## Validation
 
@@ -60,7 +60,7 @@ Available environments are `starter`, `production`, `production-ha`, `production
 | `mise run ci:e2e` | Install the base on a disposable Kind cluster. |
 
 :::caution[Before apply]
-Verify the OCI profile, Terraform plan, kubeconfig and current Kubernetes context. `--yes` removes the prompt, not the responsibility to review.
+Verify the kubeconfig and current context. For OCI provisioning also check the OCI profile and Terraform plan. `--yes` removes the prompt, not the responsibility to review.
 :::
 
 The [full CLI reference](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/cli.md) covers private instance workflows and links to the migration controls.
