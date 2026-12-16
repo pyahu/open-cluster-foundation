@@ -7,7 +7,7 @@ documentation and `wrangler.toml` is the source of truth for the Worker.
 
 ## Connect the repository
 
-Connect `pyahu/open-cluster-foundation` to Cloudflare Workers Builds with these
+Connect `pyahu/k8s` to Cloudflare Workers Builds with these
 settings:
 
 | Setting | Value |

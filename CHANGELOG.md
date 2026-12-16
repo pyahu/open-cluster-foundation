@@ -184,5 +184,5 @@ tags (`vYYYY.M.PATCH`).
   issuance, CNPG, Kafka, Valkey and the monitoring resources.
 - Renovate configuration keeping every pinned component fresh.
 
-[Unreleased]: https://github.com/pyahu/open-cluster-foundation/compare/v2026.9.0...HEAD
-[2026.9.0]: https://github.com/pyahu/open-cluster-foundation/releases/tag/v2026.9.0
+[Unreleased]: https://github.com/pyahu/k8s/compare/v2026.9.0...HEAD
+[2026.9.0]: https://github.com/pyahu/k8s/releases/tag/v2026.9.0

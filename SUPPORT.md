@@ -3,12 +3,12 @@
 Pyahu K8s is a community project and does not include a support
 SLA. Maintainers and contributors help on a best-effort basis.
 
-Use [GitHub Discussions](https://github.com/pyahu/open-cluster-foundation/discussions)
+Use [GitHub Discussions](https://github.com/pyahu/k8s/discussions)
 for installation questions, design proposals and provider implementation
 coordination. Search existing discussions and documentation before opening a
 new topic.
 
-Use [GitHub Issues](https://github.com/pyahu/open-cluster-foundation/issues) for
+Use [GitHub Issues](https://github.com/pyahu/k8s/issues) for
 reproducible defects and scoped feature requests. Choose the matching issue form
 and include the Pyahu K8s release, cloud provider, Kubernetes version, selected
 environment, failed command and sanitized error output. Never include

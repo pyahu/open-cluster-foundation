@@ -2,9 +2,9 @@
 
 <img src="website/public/assets/mark.svg" alt="Pyahu" width="48" height="48" />
 
-[![CI](https://github.com/pyahu/open-cluster-foundation/actions/workflows/ci.yaml/badge.svg)](https://github.com/pyahu/open-cluster-foundation/actions/workflows/ci.yaml)
-[![Release](https://img.shields.io/github/v/release/pyahu/open-cluster-foundation?sort=semver)](https://github.com/pyahu/open-cluster-foundation/releases)
-[![License](https://img.shields.io/github/license/pyahu/open-cluster-foundation)](LICENSE)
+[![CI](https://github.com/pyahu/k8s/actions/workflows/ci.yaml/badge.svg)](https://github.com/pyahu/k8s/actions/workflows/ci.yaml)
+[![Release](https://img.shields.io/github/v/release/pyahu/k8s?sort=semver)](https://github.com/pyahu/k8s/releases)
+[![License](https://img.shields.io/github/license/pyahu/k8s)](LICENSE)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-tested-326CE5?logo=kubernetes&logoColor=white)](docs/reference/compatibility.md)
 [![Website](https://img.shields.io/badge/website-docs-2563EB)](https://k8s.pyahu.io)
 
@@ -44,8 +44,8 @@ Use a tested release instead of `main` for a real installation:
 
 ```sh
 git clone --branch v2026.9.0 --depth 1 \
-  https://github.com/pyahu/open-cluster-foundation.git
-cd open-cluster-foundation
+  https://github.com/pyahu/k8s.git
+cd k8s
 mise trust
 mise install
 ```

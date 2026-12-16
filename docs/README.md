@@ -51,8 +51,8 @@ resources.
 
 ```sh
 git clone --branch v2026.9.0 --depth 1 \
-  https://github.com/pyahu/open-cluster-foundation.git
-cd open-cluster-foundation
+  https://github.com/pyahu/k8s.git
+cd k8s
 ```
 
 ### 2. Install the pinned tools

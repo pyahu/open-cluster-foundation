@@ -1,7 +1,7 @@
 # Remediation report
 
 Assessment date: 2026-09-13
-First tested release: [`v2026.9.0`](https://github.com/pyahu/open-cluster-foundation/releases/tag/v2026.9.0)
+First tested release: [`v2026.9.0`](https://github.com/pyahu/k8s/releases/tag/v2026.9.0)
 
 ## Executive assessment
 
@@ -33,14 +33,14 @@ Community publication is recommended with those boundaries kept prominent.
 
 The release commit `80471583a8bbcd3c8e2a2283f76acc7a9d1f9594` passed:
 
-- [CI](https://github.com/pyahu/open-cluster-foundation/actions/runs/34732453534):
+- [CI](https://github.com/pyahu/k8s/actions/runs/34732453534):
   documentation, scripts and unit tests, Terraform, Kubernetes schema/rendering
   and supply chain.
-- [E2E](https://github.com/pyahu/open-cluster-foundation/actions/runs/34732453580):
+- [E2E](https://github.com/pyahu/k8s/actions/runs/34732453580):
   a disposable Kubernetes 1.36.1 cluster exercising edge authorization,
   NetworkPolicy isolation, TLS issuance, Kafka, Kafka Connect, Valkey,
   PostgreSQL backup and physical restore, logs and traces.
-- [CodeQL](https://github.com/pyahu/open-cluster-foundation/actions/runs/34732453538):
+- [CodeQL](https://github.com/pyahu/k8s/actions/runs/34732453538):
   GitHub Actions analysis.
 
 The release was then consumed independently in two ways: a shallow clone by

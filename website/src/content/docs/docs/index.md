@@ -24,8 +24,8 @@ Use an immutable release for a real installation. The current tested release is 
 
 ```sh
 git clone --branch v2026.9.0 --depth 1 \
-  https://github.com/pyahu/open-cluster-foundation.git
-cd open-cluster-foundation
+  https://github.com/pyahu/k8s.git
+cd k8s
 ```
 
 ## Install the pinned tools
@@ -57,13 +57,13 @@ mise run k8s:base:check
 
 Stop if the context is wrong. The check expects a default StorageClass and cluster administrator permissions. Review the detected installation mode and profile. Check the existing ingress, certificates, monitoring and GitOps controllers for overlapping ownership. Confirm that your CNI enforces NetworkPolicy and that your environment supports the gateway Service type.
 
-For the full local render on this release, check that `helm plugin list` reports `diff` version `3.15.10`. Helm Diff is a separate plugin. The [component pins](https://github.com/pyahu/open-cluster-foundation/blob/v2026.9.0/kubernetes/production-base/versions.yaml) include its commit and archive checksums. If your plugin version differs, use a separate `HELM_PLUGINS` directory for this project.
+For the full local render on this release, check that `helm plugin list` reports `diff` version `3.15.10`. Helm Diff is a separate plugin. The [component pins](https://github.com/pyahu/k8s/blob/v2026.9.0/kubernetes/production-base/versions.yaml) include its commit and archive checksums. If your plugin version differs, use a separate `HELM_PLUGINS` directory for this project.
 
 ```sh
 mise run k8s:base:render -- --environment starter
 ```
 
-The command prints the manifest path. Review it alongside the [installation procedure](https://github.com/pyahu/open-cluster-foundation/blob/v2026.9.0/kubernetes/production-base/README.md). For an existing installation, keep its recorded profile and follow the [upgrade procedure](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/lifecycle.md#upgrade).
+The command prints the manifest path. Review it alongside the [installation procedure](https://github.com/pyahu/k8s/blob/v2026.9.0/kubernetes/production-base/README.md). For an existing installation, keep its recorded profile and follow the [upgrade procedure](https://github.com/pyahu/k8s/blob/main/docs/lifecycle.md#upgrade).
 
 ## Choose the next path
 
@@ -76,7 +76,7 @@ Only this path needs an OCI tenancy, a dedicated profile and permissions to crea
 
 ## Prepare local input
 
-Set up your OCI credentials as the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md#1-oci-credentials) shows, then copy the example variable files. Git ignores the local copies.
+Set up your OCI credentials as the [state bootstrap guide](https://github.com/pyahu/k8s/blob/main/terraform/oci/bootstrap-state/README.md#1-oci-credentials) shows, then copy the example variable files. Git ignores the local copies.
 
 ```sh
 cp terraform/oci/bootstrap-state/terraform.tfvars.example \
@@ -95,7 +95,7 @@ Fill them with values from your tenancy. Keep credentials, OCIDs and customer na
 mise run oci:state:plan
 ```
 
-Stop here if you only want to inspect the proposed resources. Creating the bucket is a separate step in the [state bootstrap guide](https://github.com/pyahu/open-cluster-foundation/blob/main/terraform/oci/bootstrap-state/README.md).
+Stop here if you only want to inspect the proposed resources. Creating the bucket is a separate step in the [state bootstrap guide](https://github.com/pyahu/k8s/blob/main/terraform/oci/bootstrap-state/README.md).
 
 **Existing state bucket and backend.** Check that `terraform/oci/foundation/backend.hcl` points to the intended bucket. Then preview the network, node pools and OKE cluster.
 
@@ -103,4 +103,4 @@ Stop here if you only want to inspect the proposed resources. Creating the bucke
 mise run oci:cluster:plan
 ```
 
-Follow the [OCI guides](https://github.com/pyahu/open-cluster-foundation/tree/main/terraform/oci) when you are ready to apply either layer.
+Follow the [OCI guides](https://github.com/pyahu/k8s/tree/main/terraform/oci) when you are ready to apply either layer.

@@ -12,7 +12,7 @@ When this template is copied outside this repository, update the module
 `source` in `main.tf` to a pinned Git reference, for example:
 
 ```hcl
-source = "github.com/pyahu/open-cluster-foundation//terraform/modules/oci-oke-foundation?ref=v2026.9.0"
+source = "github.com/pyahu/k8s//terraform/modules/oci-oke-foundation?ref=v2026.9.0"
 ```
 
 Update the ref only to an existing tested project release. The intended Registry

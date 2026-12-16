@@ -63,4 +63,4 @@ Available environments are `starter`, `production`, `production-ha`, `production
 Verify the kubeconfig and current context. For OCI provisioning also check the OCI profile and Terraform plan. `--yes` removes the prompt, not the responsibility to review.
 :::
 
-The [full CLI reference](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/cli.md) covers private instance workflows and links to the migration controls.
+The [full CLI reference](https://github.com/pyahu/k8s/blob/main/docs/cli.md) covers private instance workflows and links to the migration controls.

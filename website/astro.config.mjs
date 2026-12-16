@@ -3,8 +3,8 @@ import starlight from "@astrojs/starlight";
 import starlightLlmsTxt from "starlight-llms-txt";
 
 const site = "https://k8s.pyahu.io";
-const repository = "https://github.com/pyahu/open-cluster-foundation";
-const rawRepository = "https://raw.githubusercontent.com/pyahu/open-cluster-foundation/main";
+const repository = "https://github.com/pyahu/k8s";
+const rawRepository = "https://raw.githubusercontent.com/pyahu/k8s/main";
 
 const sections = [
   {
