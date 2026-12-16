@@ -8,7 +8,7 @@ head:
       content: index, follow
 ---
 
-Preview the starter profile without a cluster. If you have one already, [check your target](#inspect-the-kubernetes-target). To create a new OKE cluster, [review the Terraform plans](#review-the-terraform-plans).
+Preview the starter profile without a cluster. For an existing cluster, [identify who manages each service](https://guides.pyahu.io/guides/cluster-services/) before you [check your target](#inspect-the-kubernetes-target). To create a new OKE cluster, [review the Terraform plans](#review-the-terraform-plans).
 
 :::note[What we test]
 CI exercises the Kubernetes base on Kind with Kubernetes 1.36.1. On a managed cluster, check which controllers the provider already owns.

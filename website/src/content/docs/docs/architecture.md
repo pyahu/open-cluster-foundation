@@ -18,15 +18,15 @@ Helmfile selects releases by profile. The installer applies custom resource defi
 
 ### Traffic and TLS
 
-Start with the [Gateway manifest](https://github.com/pyahu/open-cluster-foundation/blob/main/kubernetes/production-base/manifests/gateway.yaml). Check the listener names, route attachment policy and certificate references before attaching an application route. A certificate issuer needs credentials for your domain.
+Start with the [Gateway manifest](https://github.com/pyahu/open-cluster-foundation/blob/main/kubernetes/production-base/manifests/gateway.yaml). Check the listener names, route attachment policy and certificate references before attaching an application route. A certificate issuer needs credentials for your domain. If traffic stops, [follow the request from the listener to the backend](https://guides.pyahu.io/guides/gateway-api/#edge-status).
 
 ### Delivery
 
-Helmfile installs Argo CD. Choose which repositories and namespaces each Argo CD project can manage. Keep a single owner for each release to avoid one reconciler undoing another's changes.
+Helmfile installs Argo CD. Choose which repositories and namespaces each Argo CD project can manage. Before enabling automatic sync, [decide which changes Argo CD should undo](https://guides.pyahu.io/guides/gitops-argocd/#sync-drift).
 
 ### Observability
 
-Prometheus stores metrics. Grafana Alloy ships logs to Loki. Tempo accepts traces over OTLP. Grafana queries the three backends. Check [the values for each component](https://github.com/pyahu/open-cluster-foundation/tree/main/kubernetes/production-base/values) before choosing retention and storage. The starter profile is for evaluation. Review [durable storage and high availability](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/production-ha.md) before relying on telemetry during a failure.
+Prometheus stores metrics. Grafana Alloy ships logs to Loki. Tempo accepts traces over OTLP. Grafana queries the three backends. Check [the values for each component](https://github.com/pyahu/open-cluster-foundation/tree/main/kubernetes/production-base/values) before choosing retention and storage. The starter profile is for evaluation. Review [durable storage and high availability](https://github.com/pyahu/open-cluster-foundation/blob/main/docs/production-ha.md) before relying on telemetry during a failure. To investigate a request, [match its trace to the application logs](https://guides.pyahu.io/guides/cluster-observability/#sig-join).
 
 ## Application ownership
 
